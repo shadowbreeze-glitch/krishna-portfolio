@@ -1,3 +1,51 @@
+// 0. Smart image skeleton shimmer + top red progress bar (no blank black boxes on slow networks)
+(() => {
+    const progress = document.querySelector('#page-progress');
+    const imgs = [...document.querySelectorAll('img')].filter((img) => img.getAttribute('src'));
+    const total = Math.max(imgs.length, 1);
+    let done = 0;
+
+    const finishProgress = () => {
+        if (!progress) return;
+        progress.style.transform = 'scaleX(1)';
+        setTimeout(() => progress.classList.add('is-done'), 180);
+    };
+
+    const tick = (img) => {
+        done++;
+        const ratio = Math.min(1, 0.1 + (done / total) * 0.9);
+        if (progress && done < total) {
+            progress.style.transform = `scaleX(${ratio.toFixed(3)})`;
+        }
+        const wrap = img.closest('.shot, .id-photo, .mini-pol, .cutout-red');
+        wrap?.classList.remove('is-loading');
+        img.classList.add('is-ready');
+        if (done >= total) finishProgress();
+    };
+
+    imgs.forEach((img) => {
+        // Skip modal image until opened
+        if (img.id === 'modal-img') {
+            tick(img);
+            return;
+        }
+        const wrap = img.closest('.shot, .id-photo, .mini-pol, .cutout-red');
+        if (img.complete && img.naturalWidth > 0) {
+            img.classList.add('img-fade', 'is-ready');
+            tick(img);
+        } else {
+            img.classList.add('img-fade');
+            wrap?.classList.add('is-loading');
+            img.addEventListener('load', () => tick(img), { once: true });
+            img.addEventListener('error', () => tick(img), { once: true });
+        }
+    });
+
+    // Safety net so progress bar never gets stuck on throttled/offline mobile connections
+    window.addEventListener('load', finishProgress, { once: true });
+    setTimeout(finishProgress, 4500);
+})();
+
 // 1. Scroll-driven parallax variable (--sy) for hero curved PORTFOLIO text
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let raf = 0;

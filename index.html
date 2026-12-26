@@ -10,10 +10,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="image/krishna-cutout.png" fetchpriority="high">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div class="page-progress" id="page-progress" aria-hidden="true"></div>
     <div class="paper">
         <!-- Cursor light & spotlight layer (desktop fine pointer only) -->
         <div class="cursor-glow" aria-hidden="true"></div>
@@ -61,7 +63,7 @@
                         </text>
                     </g>
                 </svg>
-                <img class="hero-figure" src="image/krishna-cutout.png" alt="Krishna Yadav sitting at his desk with his laptop">
+                <img class="hero-figure" src="image/krishna-cutout.png" alt="Krishna Yadav sitting at his desk with his laptop" fetchpriority="high" decoding="async" loading="eager">
             </div>
 
             <div class="hero-bottom">
@@ -88,7 +90,7 @@
                     <div class="id-card">
                         <div class="id-top"><span class="dot"></span> Open to work</div>
                         <div class="id-photo">
-                            <img src="image/krishna-formal.jpg" alt="Portrait of Krishna Yadav">
+                            <img src="image/krishna-formal.jpg" alt="Portrait of Krishna Yadav" decoding="async" loading="eager">
                         </div>
                         <div class="id-name">Krishna Yadav</div>
                         <div class="id-role">CS Student · AI/ML &amp; Web</div>
@@ -325,7 +327,7 @@
                 <button type="button" class="exp-card reveal" data-item data-exp
                     data-title="Campus Ambassador — TRYST’27"
                     data-cat="IIT Delhi · Dec 2026 — 31 Jan 2027 · Ongoing"
-                    data-image="credentials/Tryst_Offer_Letter.png"
+                    data-image="credentials/Tryst_Offer_Letter.jpg"
                     data-desc="Selected for the remote Campus Ambassador programme for TRYST’27 — IIT Delhi’s annual science, technology and management festival."
                     data-did="Represented TRYST’27 (IIT Delhi) remotely across student circles and digital channels|Drove festival awareness, outreach and participation campaigns|Achieved All-India Rank #79 among 1,000+ ambassadors and #2 in Gurugram district (as of 26 Dec 2026)"
                     data-learned="How to run focused campus outreach with clear value-driven messaging|Building trust and peer engagement without sounding spammy|Tracking consistency and staying competitive on a national leaderboard"
@@ -347,12 +349,12 @@
                 <button type="button" class="exp-card reveal" data-item data-exp
                     data-title="Campus Ambassador — Techkriti’27"
                     data-cat="IIT Kanpur · Nov 2026 — Jan 2027 · Ongoing"
-                    data-image="credentials/Techkriti_CA_Certificate.png"
+                    data-image="credentials/Techkriti_CA_Certificate.jpg"
                     data-desc="Representing Techkriti’27 — IIT Kanpur’s annual technical and entrepreneurial festival — recognised as a Bronze Ambassador."
                     data-did="Coordinated student outreach and awareness for Techkriti’27 events and initiatives|Promoted festival updates across peer groups and digital communities|Ranked #45 among 2,500+ campus ambassadors and earned Bronze Ambassador recognition (as of 26 Dec 2026)"
                     data-learned="Managing outreach consistently at a larger national scale (2,500+ ambassadors)|Breaking down event announcements into crisp, action-oriented messages|Balancing academic coursework alongside ongoing leadership commitments"
                     data-tech="Leadership,Student Outreach,Community Engagement,Communication,Event Promotion,Time Management"
-                    data-link="credentials/Techkriti_CA_Certificate.png"
+                    data-link="credentials/Techkriti_CA_Certificate.jpg"
                     data-link-label="Open certificate ↗"
                     style="--d:160ms">
                     <div class="exp-top">
@@ -383,15 +385,15 @@
                 <button type="button" class="polaroid ach-card reveal" data-item
                     data-title="Techkriti’27 — Rank #45 &amp; Bronze Ambassador"
                     data-cat="IIT Kanpur · As of 26 Dec 2026"
-                    data-image="credentials/Techkriti_Profile_Dashboard.png"
+                    data-image="credentials/Techkriti_Profile_Dashboard.jpg"
                     data-desc="Ranked #45 nationally among 2,500+ campus ambassadors and recognised as a Bronze Ambassador in Techkriti’27, IIT Kanpur (dashboard snapshot recorded as of 26 December 2026)."
                     data-tech="IIT Kanpur,Rank #45,2,500+ Ambassadors,Bronze"
-                    data-link="credentials/Techkriti_Profile_Dashboard.png"
+                    data-link="credentials/Techkriti_Profile_Dashboard.jpg"
                     data-link-label="Open leaderboard proof ↗"
                     style="--tilt:-0.8deg;--d:0ms">
                     <span class="tape"></span>
                     <span class="shot">
-                        <img src="credentials/Techkriti_Profile_Dashboard.png" alt="Techkriti'27 IIT Kanpur Leaderboard Rank #45" loading="lazy">
+                        <img src="credentials/Techkriti_Profile_Dashboard.jpg" alt="Techkriti'27 IIT Kanpur Leaderboard Rank #45" loading="lazy">
                     </span>
                     <span class="ach-stat"><b>#45</b> <span>/ 2,500+</span></span>
                     <span class="pol-meta">
@@ -405,15 +407,15 @@
                 <button type="button" class="polaroid ach-card reveal" data-item
                     data-title="TRYST’27 — Rank #79 &amp; #2 Gurugram"
                     data-cat="IIT Delhi · As of 26 Dec 2026"
-                    data-image="credentials/Tryst_Profile_Dashboard.png"
+                    data-image="credentials/Tryst_Profile_Dashboard.jpg"
                     data-desc="Placed in the Top 80 nationally — Rank #79 among 1,000+ campus ambassadors and #2 in Gurugram district in TRYST’27, IIT Delhi (dashboard snapshot recorded as of 26 December 2026)."
                     data-tech="IIT Delhi,Rank #79,#2 Gurugram,Top 80"
-                    data-link="credentials/Tryst_Profile_Dashboard.png"
+                    data-link="credentials/Tryst_Profile_Dashboard.jpg"
                     data-link-label="Open leaderboard proof ↗"
                     style="--tilt:0.9deg;--d:80ms">
                     <span class="tape"></span>
                     <span class="shot">
-                        <img src="credentials/Tryst_Profile_Dashboard.png" alt="TRYST'27 IIT Delhi Leaderboard Rank #79" loading="lazy">
+                        <img src="credentials/Tryst_Profile_Dashboard.jpg" alt="TRYST'27 IIT Delhi Leaderboard Rank #79" loading="lazy">
                     </span>
                     <span class="ach-stat"><b>#79</b> <span>/ 1,000+ · #2 GGn</span></span>
                     <span class="pol-meta">
@@ -484,15 +486,15 @@
                 <button type="button" class="polaroid reveal" data-item
                     data-title="Techkriti’27 CA Certificate"
                     data-cat="IIT Kanpur · 2026"
-                    data-image="credentials/Techkriti_CA_Certificate.png"
+                    data-image="credentials/Techkriti_CA_Certificate.jpg"
                     data-desc="Official Campus Ambassador recognition certificate from Techkriti’27, IIT Kanpur. Ranked #45 among 2,500+ ambassadors and recognised as a Bronze Ambassador (as of 26 Dec 2026)."
                     data-tech="IIT Kanpur,Bronze Ambassador,Rank #45"
-                    data-link="credentials/Techkriti_CA_Certificate.png"
+                    data-link="credentials/Techkriti_CA_Certificate.jpg"
                     data-link-label="Open full certificate ↗"
                     style="--tilt:-1.1deg;--d:70ms">
                     <span class="tape"></span>
                     <span class="shot">
-                        <img src="credentials/Techkriti_CA_Certificate.png" alt="Techkriti'27 IIT Kanpur Campus Ambassador Certificate" loading="lazy">
+                        <img src="credentials/Techkriti_CA_Certificate.jpg" alt="Techkriti'27 IIT Kanpur Campus Ambassador Certificate" loading="lazy">
                     </span>
                     <span class="pol-meta">
                         <span class="pol-name">Techkriti’27 Cert</span>
@@ -505,7 +507,7 @@
                 <button type="button" class="polaroid reveal" data-item
                     data-title="TRYST’27 Offer Letter"
                     data-cat="IIT Delhi · 2026"
-                    data-image="credentials/Tryst_Offer_Letter.png"
+                    data-image="credentials/Tryst_Offer_Letter.jpg"
                     data-desc="Selected for the remote Campus Ambassador programme for TRYST’27, IIT Delhi’s annual science, technology and management festival (Dec 2026 – 31 Jan 2027)."
                     data-tech="IIT Delhi,Campus Ambassador,Leadership"
                     data-link="credentials/Tryst_Offer_Letter.pdf"
@@ -513,7 +515,7 @@
                     style="--tilt:0.9deg;--d:140ms">
                     <span class="tape"></span>
                     <span class="shot">
-                        <img src="credentials/Tryst_Offer_Letter.png" alt="TRYST'27 IIT Delhi Campus Ambassador Offer Letter" loading="lazy">
+                        <img src="credentials/Tryst_Offer_Letter.jpg" alt="TRYST'27 IIT Delhi Campus Ambassador Offer Letter" loading="lazy">
                     </span>
                     <span class="pol-meta">
                         <span class="pol-name">TRYST’27 Offer</span>

@@ -47,6 +47,81 @@ a {
     text-decoration: none;
 }
 
+/* Top editorial loading progress strip (non-blocking) */
+.page-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 120;
+    width: 100%;
+    height: 3px;
+    background: var(--red);
+    transform-origin: 0 50%;
+    transform: scaleX(0.08);
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.45s ease;
+    pointer-events: none;
+    box-shadow: 0 0 12px rgba(227, 38, 31, 0.45);
+}
+
+.page-progress.is-done {
+    transform: scaleX(1);
+    opacity: 0;
+}
+
+/* Editorial shimmer skeleton while images load (no blank black boxes) */
+@keyframes img-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.shot.is-loading,
+.id-photo.is-loading,
+.mini-pol.is-loading,
+.cutout-red.is-loading {
+    background: linear-gradient(
+        110deg,
+        #e5e3dc 25%,
+        #f6f5f1 42%,
+        #eceae4 58%,
+        #e5e3dc 75%
+    );
+    background-size: 220% 100%;
+    animation: img-shimmer 1.35s ease-in-out infinite;
+}
+
+.shot.is-loading::before,
+.id-photo.is-loading::before {
+    content: "LOADING...";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: rgba(17, 17, 17, 0.42);
+    pointer-events: none;
+}
+
+.id-photo {
+    position: relative;
+}
+
+img.img-fade {
+    opacity: 0;
+    transition: opacity 0.45s ease, filter 0.3s ease, transform 0.5s ease;
+}
+
+img.img-fade.is-ready {
+    opacity: 1;
+}
+
 /* Paper grid canvas + subtle noise */
 .paper {
     min-height: 100vh;
@@ -1267,7 +1342,7 @@ section[id] {
     display: block;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: var(--ink);
+    background: #e5e3dc;
 }
 
 .shot img {
