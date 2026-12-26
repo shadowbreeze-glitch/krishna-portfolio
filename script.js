@@ -92,34 +92,49 @@ const activeObserver = new IntersectionObserver((entries) => {
 
 sections.forEach((sec) => activeObserver.observe(sec));
 
-// 6. Work & Credentials filter tabs
-const tabButtons = [...document.querySelectorAll('.tabs button[data-filter]')];
-const featuredGrid = document.querySelector('#featured-grid');
-const allPolaroids = [...document.querySelectorAll('.polaroid[data-kind]')];
+// 6. Reusable View More / Show Less toggle for Projects, Experience, Achievements & Certificates
+document.querySelectorAll('[data-collapsible]').forEach((container) => {
+    const items = [...container.querySelectorAll('[data-item]')];
+    const initial = Number(container.dataset.initial || 3);
+    const label = container.dataset.label || 'item';
+    const labelPlural = container.dataset.labelPlural || `${label}s`;
+    const section = container.closest('section');
+    const moreWrap = section?.querySelector('[data-more-wrap]');
+    const moreBtn = section?.querySelector('[data-more-btn]');
 
-tabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        tabButtons.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('on', active);
-            b.setAttribute('aria-selected', String(active));
+    let expanded = false;
+
+    const render = () => {
+        const limit = expanded ? items.length : initial;
+        items.forEach((item, idx) => {
+            const visible = idx < limit;
+            item.hidden = !visible;
+            if (visible && expanded) item.classList.add('in', 'done');
         });
 
-        let hasFeatured = false;
-        allPolaroids.forEach((card) => {
-            const show = filter === 'all' || card.dataset.kind === filter;
-            card.hidden = !show;
-            if (show) {
-                card.classList.add('in', 'done');
-                if (featuredGrid?.contains(card)) hasFeatured = true;
+        const remaining = items.length - initial;
+        if (moreWrap && moreBtn) {
+            if (remaining > 0) {
+                moreWrap.hidden = false;
+                moreBtn.setAttribute('aria-expanded', String(expanded));
+                moreBtn.textContent = expanded
+                    ? 'Show less ↑'
+                    : `View ${remaining} more ${remaining === 1 ? label : labelPlural} →`;
+            } else {
+                moreWrap.hidden = true;
             }
-        });
-        if (featuredGrid) {
-            featuredGrid.style.display = hasFeatured ? '' : 'none';
         }
+    };
+
+    moreBtn?.addEventListener('click', () => {
+        expanded = !expanded;
+        render();
     });
+
+    render();
 });
+
+const allModalCards = [...document.querySelectorAll('.polaroid[data-title], .exp-card[data-title]')];
 
 // 7. Polaroid Modal Sheet Lightbox
 const modal = document.querySelector('#work-modal');
@@ -129,8 +144,29 @@ const modalImg = document.querySelector('#modal-img');
 const modalCat = document.querySelector('#modal-cat');
 const modalTitle = document.querySelector('#modal-title');
 const modalDesc = document.querySelector('#modal-desc');
+const modalDetails = document.querySelector('#modal-details');
+const modalTechLabel = document.querySelector('#modal-tech-label');
 const modalTech = document.querySelector('#modal-tech');
 const modalLinks = document.querySelector('#modal-links');
+
+function appendDetailList(heading, raw) {
+    const items = (raw || '').split('|').map((s) => s.trim()).filter(Boolean);
+    if (!items.length || !modalDetails) return false;
+    const block = document.createElement('div');
+    block.className = 'modal-block';
+    const h4 = document.createElement('h4');
+    h4.textContent = heading;
+    const ul = document.createElement('ul');
+    items.forEach((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        ul.appendChild(li);
+    });
+    block.appendChild(h4);
+    block.appendChild(ul);
+    modalDetails.appendChild(block);
+    return true;
+}
 
 function openModal(card) {
     if (!modal) return;
@@ -145,6 +181,17 @@ function openModal(card) {
     } else {
         modalImg.src = '';
         modalMedia.hidden = true;
+    }
+
+    if (modalDetails) {
+        modalDetails.innerHTML = '';
+        const hasDid = appendDetailList('What I did', card.dataset.did);
+        const hasLearned = appendDetailList('What I learned', card.dataset.learned);
+        modalDetails.hidden = !(hasDid || hasLearned);
+    }
+
+    if (modalTechLabel) {
+        modalTechLabel.hidden = !card.hasAttribute('data-exp');
     }
 
     modalTech.innerHTML = '';
@@ -176,7 +223,7 @@ function closeModal() {
     document.body.style.overflow = '';
 }
 
-allPolaroids.forEach((card) => card.addEventListener('click', () => openModal(card)));
+allModalCards.forEach((card) => card.addEventListener('click', () => openModal(card)));
 modalClose?.addEventListener('click', closeModal);
 modal?.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
@@ -260,3 +307,75 @@ form?.addEventListener('submit', (e) => {
     const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
     window.location.href = `mailto:krishna933042@gmail.com?subject=Portfolio%20enquiry&body=${encodeURIComponent(body)}`;
 });
+
+// 9. Interactive cursor light / spotlight & hover glow (desktop fine pointer only)
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (finePointer && !reducedMotion) {
+    const glow = document.querySelector('.cursor-glow');
+    const ring = document.querySelector('.cursor-ring');
+    let tx = window.innerWidth / 2;
+    let ty = window.innerHeight / 2;
+    let gx = tx, gy = ty;
+    let rx = tx, ry = ty;
+    let started = false;
+
+    const animateCursor = () => {
+        gx += (tx - gx) * 0.14;
+        gy += (ty - gy) * 0.14;
+        rx += (tx - rx) * 0.28;
+        ry += (ty - ry) * 0.28;
+        if (glow) glow.style.transform = `translate(${gx}px, ${gy}px) translate(-50%, -50%)`;
+        if (ring) ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+        requestAnimationFrame(animateCursor);
+    };
+
+    window.addEventListener('pointermove', (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        if (!started) {
+            started = true;
+            gx = rx = tx;
+            gy = ry = ty;
+            requestAnimationFrame(animateCursor);
+        }
+        glow?.classList.add('is-active');
+        ring?.classList.add('is-active');
+
+        const interactive = e.target.closest('a, button, .polaroid, .tile, input, textarea');
+        ring?.classList.toggle('is-hover', Boolean(interactive));
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+        glow?.classList.remove('is-active');
+        ring?.classList.remove('is-active');
+    });
+
+    // Local spotlight tracking inside polaroids, ID card, service rows, notebook form & contact band
+    document.querySelectorAll('.polaroid, .id-card, .exp-card, .index > li, .note, .band.contact').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const mx = ((e.clientX - rect.left) / rect.width) * 100;
+            const my = ((e.clientY - rect.top) / rect.height) * 100;
+            el.style.setProperty('--mx', `${mx.toFixed(1)}%`);
+            el.style.setProperty('--my', `${my.toFixed(1)}%`);
+            if (el.matches('.band.contact')) el.style.setProperty('--cg-on', '1');
+        }, { passive: true });
+
+        el.addEventListener('pointerleave', () => {
+            if (el.matches('.band.contact')) el.style.setProperty('--cg-on', '0');
+        });
+    });
+
+    // Subtle crimson ripple on click
+    window.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        const ripple = document.createElement('span');
+        ripple.className = 'click-ripple';
+        ripple.style.left = `${e.clientX}px`;
+        ripple.style.top = `${e.clientY}px`;
+        document.body.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove());
+    }, { passive: true });
+}

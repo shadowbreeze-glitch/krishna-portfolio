@@ -15,14 +15,20 @@
 
 <body>
     <div class="paper">
+        <!-- Cursor light & spotlight layer (desktop fine pointer only) -->
+        <div class="cursor-glow" aria-hidden="true"></div>
+        <div class="cursor-ring" aria-hidden="true"></div>
+
         <!-- Sticky Navigation -->
         <nav class="nav" aria-label="Primary navigation">
-            <a href="#top" class="nav-logo">Krishna<span>.</span>Dev</a>
+            <a href="#top" class="nav-logo">Er. Krishna<span>.</span></a>
 
             <div class="nav-links" id="nav-links">
                 <a href="#about">About</a>
-                <a href="#work">Work</a>
-                <a href="#services">What I Do</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#achievements">Achievements</a>
+                <a href="#credentials">Certificates</a>
                 <a href="#contact">Contact</a>
             </div>
 
@@ -60,10 +66,10 @@
 
             <div class="hero-bottom">
                 <div class="hero-cta-block">
-                    <p class="hero-sub">From rough ideas to working products — I explore Generative AI, Agentic AI and clean web engineering that makes complex ideas feel simple.</p>
+                    <p class="hero-sub">I study CS (AI/ML &amp; Data Science) and spend my time learning Generative AI, Agentic AI, and building clean web projects.</p>
                     <div class="hero-ctas">
                         <a class="btn red" href="#contact">Start a project →</a>
-                        <a class="hero-link" href="#work">See my work</a>
+                        <a class="hero-link" href="#projects">See my work</a>
                     </div>
                 </div>
                 <div class="hero-sign">
@@ -96,10 +102,10 @@
 
             <div class="hello-mid reveal">
                 <h2 class="display">HELLO</h2>
-                <p class="lead">Hi, I’m Krishna Yadav — a Computer Science undergraduate turning ideas into practical AI and web products.</p>
-                <p>I’m specialising in AI/ML and Data Science at Sushant University, in collaboration with Intellipaat School of Technology, while hands-on exploring Generative AI, Agentic AI, prompt engineering and context engineering.</p>
-                <p>Right now I’m building concepts like JARVIS (a context-aware AI assistant) and Career Radar — alongside managing social media communication at Shri Agency and representing IIT Delhi &amp; IIT Kanpur as a Campus Ambassador.</p>
-                <p>I care about clean fundamentals, clear thinking, and shipping work that genuinely helps people.</p>
+                <p class="lead">I’m Krishna Yadav, a B.Tech CSE student focused on AI/ML and Data Science.</p>
+                <p>I’m studying at Sushant University with Intellipaat School of Technology. Most of my learning goes into Generative AI, Agentic AI, prompt engineering, and front-end web basics.</p>
+                <p>Outside class, I work on concepts like JARVIS and Career Radar, manage social media at Shri Agency, and represent IIT Delhi and IIT Kanpur as a Campus Ambassador.</p>
+                <p>Still early in my journey, learning fast, and sharing what I build along the way.</p>
 
                 <h3 class="display sm">EDUCATION</h3>
                 <div class="entry">
@@ -188,11 +194,7 @@
                     <strong>Techkriti’27 · IIT Kanpur</strong>
                     <span>Campus Ambassador · #45 / 2,500+ · Bronze</span>
                 </div>
-                <div class="entry">
-                    <span class="when">Certifications</span>
-                    <strong>Outskill · Intellipaat · Be10x</strong>
-                    <span>GenAI Mastermind, Bootcamp &amp; Workshop</span>
-                </div>
+                <a class="hello-more" href="#experience">View more &amp; know more ↓</a>
             </div>
         </section>
 
@@ -227,22 +229,15 @@
             </div>
         </div>
 
-        <!-- Work & Credentials Section -->
-        <section id="work" class="work">
+        <!-- ==================== 1. PROJECTS SECTION (Top 3 + View More) ==================== -->
+        <section id="projects" class="work">
             <div class="sec-head reveal">
-                <h2 class="display">THE WORK</h2>
-                <span class="count" id="work-count">2 projects · 4 credentials</span>
+                <h2 class="display">PROJECTS</h2>
+                <span class="count">2 projects</span>
             </div>
 
-            <div class="tabs reveal" role="tablist" aria-label="Filter work">
-                <button type="button" class="on" data-filter="all" role="tab" aria-selected="true">All</button>
-                <button type="button" data-filter="project" role="tab" aria-selected="false">Projects</button>
-                <button type="button" data-filter="credential" role="tab" aria-selected="false">Credentials</button>
-            </div>
-
-            <!-- Featured Project Polaroids -->
-            <div class="featured" id="featured-grid">
-                <button type="button" class="polaroid big reveal" data-kind="project"
+            <div class="featured" data-collapsible data-initial="3" data-label="project" data-label-plural="projects">
+                <button type="button" class="polaroid big reveal" data-item
                     data-title="JARVIS"
                     data-cat="Personal Project · 2026"
                     data-desc="A context-aware AI assistant concept built around Generative AI and Agentic AI principles. Applies prompt engineering and context engineering to support structured task handling, memory-friendly prompts and more consistent user interactions."
@@ -264,9 +259,10 @@
                     </span>
                     <span class="pol-desc">A context-aware AI assistant concept built around Generative AI, Agentic AI, prompt engineering and context engineering.</span>
                     <span class="pol-tech"><em>Generative AI</em><em>Agentic AI</em><em>Prompts</em><em>Context Eng.</em></span>
+                    <span class="card-cue" aria-hidden="true"><span>Case note</span><b>↗</b></span>
                 </button>
 
-                <button type="button" class="polaroid big reveal" data-kind="project"
+                <button type="button" class="polaroid big reveal" data-item
                     data-title="Career Radar"
                     data-cat="AI Platform Concept · 2026"
                     data-desc="A focused AI-powered platform concept designed to help students and early-career builders discover, organise and act on relevant opportunities without getting lost across scattered listings."
@@ -288,12 +284,204 @@
                     </span>
                     <span class="pol-desc">A focused platform concept for discovering, organising and acting on career opportunities with the help of AI.</span>
                     <span class="pol-tech"><em>AI Product</em><em>Web</em><em>Research</em></span>
+                    <span class="card-cue" aria-hidden="true"><span>Case note</span><b>↗</b></span>
                 </button>
             </div>
 
-            <!-- Grid of Verified Credentials -->
-            <div class="grid" id="items-grid">
-                <button type="button" class="polaroid reveal" data-kind="credential"
+            <div class="more" data-more-wrap hidden>
+                <button type="button" class="btn" data-more-btn aria-expanded="false">View more projects →</button>
+            </div>
+        </section>
+
+        <!-- ==================== 2. EXPERIENCE SECTION (Collapsible + View More) ==================== -->
+        <section id="experience" class="work">
+            <div class="sec-head reveal">
+                <h2 class="display">EXPERIENCE</h2>
+                <span class="count">3 roles</span>
+            </div>
+
+            <div class="exp-grid" data-collapsible data-initial="2" data-label="role" data-label-plural="roles">
+                <button type="button" class="exp-card reveal" data-item data-exp
+                    data-title="Social Media Manager"
+                    data-cat="Shri Agency · May 2026 — Present"
+                    data-desc="Managing day-to-day social media operations and digital communication to support the agency’s online presence and audience engagement."
+                    data-did="Managed day-to-day social media activities and content coordination|Planned structured content schedules aligned with audience communication|Supported the agency’s digital presence and consistent online messaging"
+                    data-learned="How real agency workflows stay organised under recurring content timelines|Communicating clearly for different audiences rather than posting randomly|Consistency and clarity beat over-complicated strategies in digital outreach"
+                    data-tech="Social Media Management,Content Planning,Digital Communication,Content Coordination,Audience Engagement,Strategy"
+                    data-link="https://www.linkedin.com/in/krishna-yadav-222079360/"
+                    data-link-label="View on LinkedIn ↗"
+                    style="--d:0ms">
+                    <div class="exp-top">
+                        <span class="num">01</span>
+                        <span class="exp-date">May 2026 — Present</span>
+                    </div>
+                    <h3>Social Media Manager</h3>
+                    <p class="exp-org">Shri Agency · Digital Communication</p>
+                    <p>Managing day-to-day social media operations, content coordination and audience-focused communication to support the agency’s digital presence.</p>
+                    <div class="pol-tech"><em>Content Planning</em><em>Outreach</em><em>Strategy</em></div>
+                    <span class="card-cue" aria-hidden="true"><span>Details</span><b>↗</b></span>
+                </button>
+
+                <button type="button" class="exp-card reveal" data-item data-exp
+                    data-title="Campus Ambassador — TRYST’27"
+                    data-cat="IIT Delhi · Dec 2026 — 31 Jan 2027 · Ongoing"
+                    data-image="credentials/Tryst_Offer_Letter.png"
+                    data-desc="Selected for the remote Campus Ambassador programme for TRYST’27 — IIT Delhi’s annual science, technology and management festival."
+                    data-did="Represented TRYST’27 (IIT Delhi) remotely across student circles and digital channels|Drove festival awareness, outreach and participation campaigns|Achieved All-India Rank #79 among 1,000+ ambassadors and #2 in Gurugram district (as of 26 Dec 2026)"
+                    data-learned="How to run focused campus outreach with clear value-driven messaging|Building trust and peer engagement without sounding spammy|Tracking consistency and staying competitive on a national leaderboard"
+                    data-tech="Campus Outreach,Community Building,Digital Promotion,Leadership,Communication,Networking"
+                    data-link="credentials/Tryst_Offer_Letter.pdf"
+                    data-link-label="Open offer letter PDF ↗"
+                    style="--d:80ms">
+                    <div class="exp-top">
+                        <span class="num">02</span>
+                        <span class="exp-date">Dec 2026 — Jan 2027</span>
+                    </div>
+                    <h3>Campus Ambassador</h3>
+                    <p class="exp-org">TRYST’27 · IIT Delhi · Ongoing</p>
+                    <p>Representing IIT Delhi’s annual science, technology &amp; management festival remotely — driving outreach, registrations and campus awareness.</p>
+                    <div class="pol-tech"><em>IIT Delhi</em><em>#79 / 1,000+</em><em>#2 Gurugram</em></div>
+                    <span class="card-cue" aria-hidden="true"><span>Details</span><b>↗</b></span>
+                </button>
+
+                <button type="button" class="exp-card reveal" data-item data-exp
+                    data-title="Campus Ambassador — Techkriti’27"
+                    data-cat="IIT Kanpur · Nov 2026 — Jan 2027 · Ongoing"
+                    data-image="credentials/Techkriti_CA_Certificate.png"
+                    data-desc="Representing Techkriti’27 — IIT Kanpur’s annual technical and entrepreneurial festival — recognised as a Bronze Ambassador."
+                    data-did="Coordinated student outreach and awareness for Techkriti’27 events and initiatives|Promoted festival updates across peer groups and digital communities|Ranked #45 among 2,500+ campus ambassadors and earned Bronze Ambassador recognition (as of 26 Dec 2026)"
+                    data-learned="Managing outreach consistently at a larger national scale (2,500+ ambassadors)|Breaking down event announcements into crisp, action-oriented messages|Balancing academic coursework alongside ongoing leadership commitments"
+                    data-tech="Leadership,Student Outreach,Community Engagement,Communication,Event Promotion,Time Management"
+                    data-link="credentials/Techkriti_CA_Certificate.png"
+                    data-link-label="Open certificate ↗"
+                    style="--d:160ms">
+                    <div class="exp-top">
+                        <span class="num">03</span>
+                        <span class="exp-date">Nov 2026 — Jan 2027</span>
+                    </div>
+                    <h3>Campus Ambassador</h3>
+                    <p class="exp-org">Techkriti’27 · IIT Kanpur · Ongoing</p>
+                    <p>Coordinating student outreach and community engagement for IIT Kanpur’s annual technical &amp; entrepreneurial festival as a Bronze Ambassador.</p>
+                    <div class="pol-tech"><em>IIT Kanpur</em><em>#45 / 2,500+</em><em>Bronze</em></div>
+                    <span class="card-cue" aria-hidden="true"><span>Details</span><b>↗</b></span>
+                </button>
+            </div>
+
+            <div class="more" data-more-wrap hidden>
+                <button type="button" class="btn" data-more-btn aria-expanded="false">View more experience →</button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ACHIEVEMENTS SECTION (Collapsible + View More) ==================== -->
+        <section id="achievements" class="work">
+            <div class="sec-head reveal">
+                <h2 class="display">ACHIEVEMENTS</h2>
+                <span class="count">3 highlights</span>
+            </div>
+
+            <div class="ach-grid" data-collapsible data-initial="2" data-label="achievement" data-label-plural="achievements">
+                <button type="button" class="polaroid ach-card reveal" data-item
+                    data-title="Techkriti’27 — Rank #45 &amp; Bronze Ambassador"
+                    data-cat="IIT Kanpur · As of 26 Dec 2026"
+                    data-image="credentials/Techkriti_Profile_Dashboard.png"
+                    data-desc="Ranked #45 nationally among 2,500+ campus ambassadors and recognised as a Bronze Ambassador in Techkriti’27, IIT Kanpur (dashboard snapshot recorded as of 26 December 2026)."
+                    data-tech="IIT Kanpur,Rank #45,2,500+ Ambassadors,Bronze"
+                    data-link="credentials/Techkriti_Profile_Dashboard.png"
+                    data-link-label="Open leaderboard proof ↗"
+                    style="--tilt:-0.8deg;--d:0ms">
+                    <span class="tape"></span>
+                    <span class="shot">
+                        <img src="credentials/Techkriti_Profile_Dashboard.png" alt="Techkriti'27 IIT Kanpur Leaderboard Rank #45" loading="lazy">
+                    </span>
+                    <span class="ach-stat"><b>#45</b> <span>/ 2,500+</span></span>
+                    <span class="pol-meta">
+                        <span class="pol-name">Bronze Ambassador</span>
+                        <span class="pol-cat">IIT Kanpur</span>
+                    </span>
+                    <span class="pol-desc">Techkriti’27 national campus ambassador leaderboard (as of 26 Dec 2026).</span>
+                    <span class="card-cue" aria-hidden="true"><span>Proof</span><b>↗</b></span>
+                </button>
+
+                <button type="button" class="polaroid ach-card reveal" data-item
+                    data-title="TRYST’27 — Rank #79 &amp; #2 Gurugram"
+                    data-cat="IIT Delhi · As of 26 Dec 2026"
+                    data-image="credentials/Tryst_Profile_Dashboard.png"
+                    data-desc="Placed in the Top 80 nationally — Rank #79 among 1,000+ campus ambassadors and #2 in Gurugram district in TRYST’27, IIT Delhi (dashboard snapshot recorded as of 26 December 2026)."
+                    data-tech="IIT Delhi,Rank #79,#2 Gurugram,Top 80"
+                    data-link="credentials/Tryst_Profile_Dashboard.png"
+                    data-link-label="Open leaderboard proof ↗"
+                    style="--tilt:0.9deg;--d:80ms">
+                    <span class="tape"></span>
+                    <span class="shot">
+                        <img src="credentials/Tryst_Profile_Dashboard.png" alt="TRYST'27 IIT Delhi Leaderboard Rank #79" loading="lazy">
+                    </span>
+                    <span class="ach-stat"><b>#79</b> <span>/ 1,000+ · #2 GGn</span></span>
+                    <span class="pol-meta">
+                        <span class="pol-name">Top 80 Ambassador</span>
+                        <span class="pol-cat">IIT Delhi</span>
+                    </span>
+                    <span class="pol-desc">TRYST’27 national &amp; Gurugram district rank (as of 26 Dec 2026).</span>
+                    <span class="card-cue" aria-hidden="true"><span>Proof</span><b>↗</b></span>
+                </button>
+
+                <button type="button" class="polaroid ach-card reveal" data-item
+                    data-title="SIH 2026 Internal Participation Certificate"
+                    data-cat="Sushant Univ × MoE · 10 Sep 2026"
+                    data-image="credentials/SIH_2026_Certificate.jpg"
+                    data-desc="Competed in the Smart India Hackathon 2026 Internal Campus Round organised by Sushant University &amp; MoE’s Innovation Cell in B.Tech 1st Semester, collaborating on the Ministry of Railways problem statement."
+                    data-tech="SIH 2026,Ministry of Railways,Hackathon"
+                    data-link="credentials/SIH_2026_Certificate.jpg"
+                    data-link-label="Open certificate ↗"
+                    style="--tilt:-1deg;--d:160ms">
+                    <span class="tape"></span>
+                    <span class="shot">
+                        <img src="credentials/SIH_2026_Certificate.jpg" alt="SIH 2026 Internal Participation Certificate" loading="lazy">
+                    </span>
+                    <span class="ach-stat"><b>SIH</b> <span>2026 Round</span></span>
+                    <span class="pol-meta">
+                        <span class="pol-name">Internal Hackathon</span>
+                        <span class="pol-cat">Sep 2026</span>
+                    </span>
+                    <span class="pol-desc">Ministry of Railways problem statement — Sushant University × MoE.</span>
+                    <span class="card-cue" aria-hidden="true"><span>Proof</span><b>↗</b></span>
+                </button>
+            </div>
+
+            <div class="more" data-more-wrap hidden>
+                <button type="button" class="btn" data-more-btn aria-expanded="false">View more achievements →</button>
+            </div>
+        </section>
+
+        <!-- ==================== 4. CREDENTIALS & CERTIFICATES SECTION (Top 4 + View More) ==================== -->
+        <section id="credentials" class="work">
+            <div class="sec-head reveal">
+                <h2 class="display">CERTIFICATES</h2>
+                <span class="count">6 credentials</span>
+            </div>
+
+            <div class="grid" data-collapsible data-initial="4" data-label="certificate" data-label-plural="certificates">
+                <button type="button" class="polaroid reveal" data-item
+                    data-title="SIH 2026 Internal Participation Certificate"
+                    data-cat="Sushant Univ × MoE · 10 Sep 2026"
+                    data-image="credentials/SIH_2026_Certificate.jpg"
+                    data-desc="Participated in the Smart India Hackathon 2026 Internal Campus Round organised by Sushant University &amp; MoE’s Innovation Cell (10 September 2026, B.Tech 1st Semester). Worked with a team on the Ministry of Railways problem statement: “AI-Powered Automatic Block Planning to Maximize Asset Availability for Train Operations”."
+                    data-tech="SIH 2026,Ministry of Railways,Teamwork,AI"
+                    data-link="credentials/SIH_2026_Certificate.jpg"
+                    data-link-label="Open full certificate ↗"
+                    style="--tilt:1.2deg;--d:0ms">
+                    <span class="tape"></span>
+                    <span class="shot">
+                        <img src="credentials/SIH_2026_Certificate.jpg" alt="SIH 2026 Internal Participation Certificate" loading="lazy">
+                    </span>
+                    <span class="pol-meta">
+                        <span class="pol-name">SIH 2026 Internal Participation Certificate</span>
+                        <span class="pol-cat">Sep 2026</span>
+                    </span>
+                    <span class="pol-tech"><em>SIH 2026</em><em>Railways PS</em></span>
+                    <span class="card-cue" aria-hidden="true"><span>Open</span><b>↗</b></span>
+                </button>
+
+                <button type="button" class="polaroid reveal" data-item
                     data-title="Techkriti’27 CA Certificate"
                     data-cat="IIT Kanpur · 2026"
                     data-image="credentials/Techkriti_CA_Certificate.png"
@@ -301,7 +489,7 @@
                     data-tech="IIT Kanpur,Bronze Ambassador,Rank #45"
                     data-link="credentials/Techkriti_CA_Certificate.png"
                     data-link-label="Open full certificate ↗"
-                    style="--tilt:1.3deg;--d:70ms">
+                    style="--tilt:-1.1deg;--d:70ms">
                     <span class="tape"></span>
                     <span class="shot">
                         <img src="credentials/Techkriti_CA_Certificate.png" alt="Techkriti'27 IIT Kanpur Campus Ambassador Certificate" loading="lazy">
@@ -311,9 +499,10 @@
                         <span class="pol-cat">IIT Kanpur</span>
                     </span>
                     <span class="pol-tech"><em>Bronze</em><em>Rank #45</em><em>2,500+</em></span>
+                    <span class="card-cue" aria-hidden="true"><span>Open</span><b>↗</b></span>
                 </button>
 
-                <button type="button" class="polaroid reveal" data-kind="credential"
+                <button type="button" class="polaroid reveal" data-item
                     data-title="TRYST’27 Offer Letter"
                     data-cat="IIT Delhi · 2026"
                     data-image="credentials/Tryst_Offer_Letter.png"
@@ -321,7 +510,7 @@
                     data-tech="IIT Delhi,Campus Ambassador,Leadership"
                     data-link="credentials/Tryst_Offer_Letter.pdf"
                     data-link-label="Open offer letter PDF ↗"
-                    style="--tilt:-0.9deg;--d:140ms">
+                    style="--tilt:0.9deg;--d:140ms">
                     <span class="tape"></span>
                     <span class="shot">
                         <img src="credentials/Tryst_Offer_Letter.png" alt="TRYST'27 IIT Delhi Campus Ambassador Offer Letter" loading="lazy">
@@ -331,47 +520,75 @@
                         <span class="pol-cat">IIT Delhi</span>
                     </span>
                     <span class="pol-tech"><em>IIT Delhi</em><em>CA Role</em></span>
+                    <span class="card-cue" aria-hidden="true"><span>Open</span><b>↗</b></span>
                 </button>
 
-                <button type="button" class="polaroid reveal" data-kind="credential"
-                    data-title="TRYST’27 Leaderboard"
-                    data-cat="IIT Delhi · As of 26 Dec 2026"
-                    data-image="credentials/Tryst_Profile_Dashboard.png"
-                    data-desc="Dashboard snapshot showing Krishna ranked #79 among 1,000+ campus ambassadors and #2 in Gurugram district as of 26 December 2026."
-                    data-tech="Rank #79,#2 Gurugram,Top 80"
-                    data-link="credentials/Tryst_Profile_Dashboard.png"
-                    data-link-label="View full snapshot ↗"
-                    style="--tilt:1.7deg;--d:210ms">
+                <button type="button" class="polaroid reveal" data-item
+                    data-title="Generative AI Mastermind — Outskill"
+                    data-cat="Outskill · Certificate of Completion"
+                    data-image="credentials/Outskill_GenAI_Certificate.jpg"
+                    data-desc="Completed the Generative AI Mastermind programme by Outskill (Vaibhav Sisinty), covering Generative AI fundamentals, Large Language Models (LLMs), Prompt Engineering, AI-powered applications, AI Agents and automation workflows."
+                    data-tech="Generative AI,LLMs,AI Agents,Prompts"
+                    data-link="credentials/Outskill_GenAI_Certificate.jpg"
+                    data-link-label="Open full certificate ↗"
+                    style="--tilt:-1.4deg;--d:210ms">
                     <span class="tape"></span>
                     <span class="shot">
-                        <img src="credentials/Tryst_Profile_Dashboard.png" alt="TRYST'27 IIT Delhi Campus Ambassador Dashboard" loading="lazy">
+                        <img src="credentials/Outskill_GenAI_Certificate.jpg" alt="Outskill Generative AI Mastermind Certificate" loading="lazy">
                     </span>
                     <span class="pol-meta">
-                        <span class="pol-name">TRYST’27 Rank</span>
-                        <span class="pol-cat">#79 · #2 GGn</span>
+                        <span class="pol-name">Outskill GenAI</span>
+                        <span class="pol-cat">Mastermind</span>
                     </span>
-                    <span class="pol-tech"><em>#79 / 1,000+</em><em>#2 Gurugram</em></span>
+                    <span class="pol-tech"><em>Gen AI</em><em>LLMs</em><em>Agents</em></span>
+                    <span class="card-cue" aria-hidden="true"><span>Open</span><b>↗</b></span>
                 </button>
 
-                <button type="button" class="polaroid reveal" data-kind="credential"
-                    data-title="Techkriti’27 Leaderboard"
-                    data-cat="IIT Kanpur · As of 26 Dec 2026"
-                    data-image="credentials/Techkriti_Profile_Dashboard.png"
-                    data-desc="Dashboard snapshot showing Krishna ranked #45 among 2,500+ campus ambassadors as a Bronze Ambassador as of 26 December 2026."
-                    data-tech="Rank #45,2,500+ Ambassadors,Bronze"
-                    data-link="credentials/Techkriti_Profile_Dashboard.png"
-                    data-link-label="View full snapshot ↗"
-                    style="--tilt:-1.1deg;--d:280ms">
+                <button type="button" class="polaroid reveal" data-item
+                    data-title="AI Tools &amp; ChatGPT Workshop — be10x"
+                    data-cat="be10x · 5 Jul 2026"
+                    data-image="credentials/Be10x_AI_Workshop_Certificate.jpg"
+                    data-desc="Completed the hands-on AI Tools &amp; ChatGPT Workshop by be10x on 5 July 2026 — covering AI-powered presentations, data analysis, coding assistance, debugging and practical AI workflows."
+                    data-tech="AI Tools,ChatGPT,Productivity,Coding"
+                    data-link="credentials/Be10x_AI_Workshop_Certificate.jpg"
+                    data-link-label="Open full certificate ↗"
+                    style="--tilt:0.9deg;--d:0ms">
                     <span class="tape"></span>
                     <span class="shot">
-                        <img src="credentials/Techkriti_Profile_Dashboard.png" alt="Techkriti'27 IIT Kanpur Campus Ambassador Dashboard" loading="lazy">
+                        <img src="credentials/Be10x_AI_Workshop_Certificate.jpg" alt="be10x AI Tools Workshop Certificate" loading="lazy">
                     </span>
                     <span class="pol-meta">
-                        <span class="pol-name">Techkriti’27 Rank</span>
-                        <span class="pol-cat">#45 · Bronze</span>
+                        <span class="pol-name">be10x AI Tools</span>
+                        <span class="pol-cat">Jul 2026</span>
                     </span>
-                    <span class="pol-tech"><em>#45 / 2,500+</em><em>Bronze</em></span>
+                    <span class="pol-tech"><em>AI Tools</em><em>ChatGPT</em></span>
+                    <span class="card-cue" aria-hidden="true"><span>Open</span><b>↗</b></span>
                 </button>
+
+                <button type="button" class="polaroid reveal" data-item
+                    data-title="2-Day AI Bootcamp — Intellipaat"
+                    data-cat="Intellipaat School of Tech · Jun 2026"
+                    data-image="credentials/Intellipaat_Bootcamp_Certificate.jpg"
+                    data-desc="Participated in the 2-Day AI Bootcamp organised by Intellipaat School of Technology (2–3 June 2026, issued 8 June 2026), covering key AI concepts, Prompt Engineering and hands-on sessions including Hand Gesture Recognition."
+                    data-tech="AI Bootcamp,Prompt Eng.,Hand Gesture,Intellipaat"
+                    data-link="credentials/Intellipaat_Bootcamp_Certificate.jpg"
+                    data-link-label="Open full certificate ↗"
+                    style="--tilt:-0.8deg;--d:70ms">
+                    <span class="tape"></span>
+                    <span class="shot">
+                        <img src="credentials/Intellipaat_Bootcamp_Certificate.jpg" alt="Intellipaat School of Technology 2-Day Bootcamp Certificate" loading="lazy">
+                    </span>
+                    <span class="pol-meta">
+                        <span class="pol-name">Intellipaat 2-Day</span>
+                        <span class="pol-cat">Jun 2026</span>
+                    </span>
+                    <span class="pol-tech"><em>AI Bootcamp</em><em>Prompts</em></span>
+                    <span class="card-cue" aria-hidden="true"><span>Open</span><b>↗</b></span>
+                </button>
+            </div>
+
+            <div class="more" data-more-wrap hidden>
+                <button type="button" class="btn" data-more-btn aria-expanded="false">View more certificates →</button>
             </div>
         </section>
 
@@ -451,11 +668,12 @@
                                     <figcaption>suit up!</figcaption>
                                 </figure>
                             </div>
-                            <p>Got an idea, an internship or collaboration opportunity, or a team that could use an eager builder? Tell me what you’re working on — I reply to every message.</p>
+                            <p>Working on something interesting, hiring interns, or just want to talk about AI and web? Drop a note here.</p>
                             <a class="mail" href="mailto:krishna933042@gmail.com">krishna933042@gmail.com</a>
                             <div class="socials">
                                 <a href="https://github.com/shadowbreeze-glitch" target="_blank" rel="noopener noreferrer" style="--tilt:-3deg">GitHub</a>
                                 <a href="https://www.linkedin.com/in/krishna-yadav-222079360/" target="_blank" rel="noopener noreferrer" style="--tilt:2deg">LinkedIn</a>
+                                <a href="https://www.instagram.com/me.krishna.hun/" target="_blank" rel="noopener noreferrer" style="--tilt:-2.2deg">Instagram</a>
                                 <a href="mailto:krishna933042@gmail.com" style="--tilt:-1deg">Email</a>
                                 <button type="button" data-doc="cv" style="--tilt:2.5deg">Curriculum Vitae</button>
                                 <button type="button" data-doc="resume" style="--tilt:-2deg">Resume</button>
@@ -483,7 +701,8 @@
 
                     <footer class="foot">
                         <span>© 2026 Krishna Yadav</span>
-                        <span>Computer Science · AI/ML &amp; Web</span>
+                        <span>India · B.Tech CSE (AI/ML)</span>
+                        <a href="#top" class="foot-top">Back to top ↑</a>
                     </footer>
                 </div>
             </div>
@@ -509,6 +728,8 @@
                 <span class="pol-cat" id="modal-cat"></span>
                 <h3 class="display sm" id="modal-title"></h3>
                 <p id="modal-desc"></p>
+                <div class="modal-details" id="modal-details" hidden></div>
+                <div class="modal-tech-label" id="modal-tech-label" hidden>Skills used &amp; learned</div>
                 <div class="pol-tech" id="modal-tech"></div>
                 <div class="sheet-links" id="modal-links"></div>
             </div>
