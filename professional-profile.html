@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Yadav — Curriculum Vitae (CV)</title>
+    <meta name="description" content="Curriculum Vitae (CV) of Krishna Yadav — Computer Science Student specialising in AI/ML, Data Science &amp; Web Development.">
+    <style>
+        :root {
+            --ink: #111111;
+            --ink-2: #333330;
+            --muted: #64635e;
+            --accent: #e3261f;
+            --line: #d9d7cf;
+            --soft: #f5f4ef;
+            --paper: #ffffff;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 13mm 15mm 13mm 15mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #eceae4;
+            color: var(--ink);
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            line-height: 1.48;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .print-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            width: 210mm;
+            margin: 16px auto 0;
+        }
+
+        .print-bar button,
+        .print-bar a {
+            padding: 8px 14px;
+            border: 1.5px solid var(--ink);
+            background: var(--ink);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .print-bar a {
+            background: #fff;
+            color: var(--ink);
+        }
+
+        .sheet {
+            width: 210mm;
+            margin: 14px auto 28px;
+            padding: 15mm 16mm;
+            background: var(--paper);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .page-break {
+            break-before: page;
+            page-break-before: always;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 2px dashed #c8c6bd;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 14px;
+            border-bottom: 2.5px solid var(--ink);
+        }
+
+        .doc-tag {
+            display: inline-block;
+            margin-bottom: 5px;
+            padding: 2px 7px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 8.2px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        h1 span {
+            color: var(--accent);
+        }
+
+        .role {
+            margin-top: 5px;
+            font-size: 10.2px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .contact {
+            text-align: right;
+            font-size: 9.4px;
+            line-height: 1.68;
+            color: var(--muted);
+        }
+
+        .contact a {
+            color: var(--ink-2);
+            text-decoration: none;
+        }
+
+        /* Mini header for page 2 */
+        .page2-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            border-bottom: 1.5px solid var(--ink);
+        }
+
+        .page2-head strong {
+            font-size: 12px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .page2-head span {
+            font-size: 8.8px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        section {
+            margin-top: 16px;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            padding-bottom: 3.5px;
+            border-bottom: 1.4px solid var(--line);
+            font-size: 9.8px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        p {
+            margin: 0;
+            font-size: 9.9px;
+            color: var(--ink-2);
+            line-height: 1.55;
+        }
+
+        .item {
+            margin-bottom: 12px;
+            break-inside: avoid;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 10.7px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .date {
+            font-size: 8.8px;
+            font-weight: 600;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .sub {
+            margin-top: 1px;
+            font-size: 9.3px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        ul {
+            margin: 4.5px 0 0 16px;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 3px;
+            font-size: 9.6px;
+            color: var(--ink-2);
+            line-height: 1.48;
+        }
+
+        li strong {
+            color: var(--ink);
+        }
+
+        /* Structured tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 4px;
+            font-size: 9.4px;
+        }
+
+        th, td {
+            padding: 6.5px 8px;
+            border: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--soft);
+            color: var(--ink);
+            font-size: 8.4px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        td strong {
+            color: var(--ink);
+        }
+
+        /* Skill category grid */
+        .skill-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .skill-box {
+            padding: 9px 11px;
+            border: 1px solid var(--line);
+            background: var(--soft);
+            break-inside: avoid;
+        }
+
+        .skill-box h3 {
+            margin: 0 0 4px;
+            font-size: 8.8px;
+            font-weight: 800;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--ink);
+        }
+
+        .skill-box p {
+            font-size: 9.2px;
+            color: var(--ink-2);
+            line-height: 1.48;
+        }
+
+        /* Achievement highlights */
+        .ach-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .ach-card {
+            padding: 10px 12px;
+            border-left: 3px solid var(--accent);
+            background: var(--soft);
+            break-inside: avoid;
+        }
+
+        .ach-card .rank {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--ink);
+            line-height: 1.1;
+        }
+
+        .ach-card .rank span {
+            color: var(--accent);
+        }
+
+        .ach-card p {
+            margin-top: 3px;
+            font-size: 9px;
+            color: var(--ink-2);
+        }
+
+        /* Personal info key-value grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 22px;
+            font-size: 9.4px;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 8px;
+            padding: 4px 0;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .info-row strong {
+            min-width: 96px;
+            color: var(--ink);
+            font-size: 8.8px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .info-row span {
+            color: var(--ink-2);
+        }
+
+        .declaration {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1.5px solid var(--ink);
+            break-inside: avoid;
+        }
+
+        .decl-sign {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 18px;
+            font-size: 9.2px;
+            color: var(--muted);
+        }
+
+        .decl-sign strong {
+            color: var(--ink);
+            font-size: 10px;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+            .print-bar {
+                display: none;
+            }
+            .sheet {
+                width: auto;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+            }
+            .page-break {
+                margin-top: 0;
+                padding-top: 0;
+                border-top: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="print-bar">
+        <a href="index.html">← Back to Portfolio</a>
+        <button type="button" onclick="window.print()">Download / Print CV</button>
+    </div>
+
+    <article class="sheet">
+        <!-- ==================== PAGE 1 ==================== -->
+        <header>
+            <div>
+                <div class="doc-tag">Curriculum Vitae</div>
+                <h1>Krishna Yadav<span>.</span></h1>
+                <div class="role">B.Tech CSE Undergraduate · AI/ML &amp; Data Science</div>
+            </div>
+            <div class="contact">
+                India<br>
+                <a href="tel:+918420098691">+91 84200 98691</a><br>
+                <a href="mailto:krishna933042@gmail.com">krishna933042@gmail.com</a><br>
+                <a href="https://www.linkedin.com/in/krishna-yadav-222079360/">linkedin.com/in/krishna-yadav-222079360</a><br>
+                <a href="https://github.com/shadowbreeze-glitch">github.com/shadowbreeze-glitch</a>
+            </div>
+        </header>
+
+        <section>
+            <h2>Personal Profile</h2>
+            <p>Motivated Computer Science undergraduate specialising in Artificial Intelligence, Machine Learning and Data Science at Sushant University (in collaboration with Intellipaat School of Technology). Passionate about Generative AI, Agentic AI, prompt engineering, context engineering and building clean, practical web experiences. Combines structured technical learning with active digital communication experience and national-level campus ambassador leadership across premier institutes including IIT Delhi and IIT Kanpur.</p>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+
+            <div class="item">
+                <div class="item-head">
+                    <span>Bachelor of Technology (B.Tech) — Computer Science &amp; Engineering</span>
+                    <span class="date">Ongoing</span>
+                </div>
+                <div class="sub">Specialisation: AI/ML &amp; Data Science · Sushant University, in collaboration with Intellipaat School of Technology</div>
+                <ul>
+                    <li>Building foundational coursework across programming, data science, artificial intelligence and web engineering.</li>
+                    <li>Actively developing hands-on AI concepts and participating in technical workshops and student leadership programmes.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <span>Intermediate of Science (Class 12 — Senior Secondary)</span>
+                    <span class="date">2024 – 2026</span>
+                </div>
+                <div class="sub">MPS Inter College · Bihar School Examination Board (BSEB)</div>
+                <ul>
+                    <li>English: <strong>81 / 100</strong></li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <span>Secondary School Examination (Class 10)</span>
+                    <span class="date">2023 – 2024</span>
+                </div>
+                <div class="sub">HNY High School · Bihar School Examination Board (BSEB)</div>
+                <ul>
+                    <li>Mathematics: <strong>87 / 100</strong> · English: <strong>79 / 100</strong></li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Experience &amp; Leadership</h2>
+
+            <div class="item">
+                <div class="item-head">
+                    <span>Social Media Manager — Shri Agency</span>
+                    <span class="date">May 2026 – Present</span>
+                </div>
+                <div class="sub">Digital Communication &amp; Content Coordination</div>
+                <ul>
+                    <li>Manage day-to-day social media operations and support the agency’s digital presence through structured content coordination.</li>
+                    <li>Collaborate on audience-focused communication, content planning and consistent online engagement initiatives.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <span>Campus Ambassador — TRYST’27, IIT Delhi</span>
+                    <span class="date">Dec 2026 – 31 Jan 2027 · Ongoing</span>
+                </div>
+                <div class="sub">Remote Programme · Annual Science, Technology &amp; Management Festival</div>
+                <ul>
+                    <li>Selected to represent TRYST’27, IIT Delhi’s flagship annual science, technology and management festival.</li>
+                    <li>Achieved <strong>All-India Rank #79</strong> among 1,000+ campus ambassadors (top 80 nationally) and <strong>Rank #2 in Gurugram district</strong> (as of 26 December 2026).</li>
+                    <li>Driving student outreach, festival awareness and participation through digital channels and campus networks.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <span>Campus Ambassador — Techkriti’27, IIT Kanpur</span>
+                    <span class="date">Nov 2026 – Jan 2027 · Ongoing</span>
+                </div>
+                <div class="sub">Annual Technical &amp; Entrepreneurial Festival · Bronze Ambassador</div>
+                <ul>
+                    <li>Achieved <strong>Rank #45</strong> among 2,500+ campus ambassadors and earned recognition as a <strong>Bronze Ambassador</strong> (as of 26 December 2026).</li>
+                    <li>Coordinating student outreach and community communication for Techkriti’27 initiatives and events.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Selected Projects</h2>
+
+            <div class="item">
+                <div class="item-head">
+                    <span>JARVIS — Context-Aware AI Assistant</span>
+                    <span class="date">Personal Project · 2026 · Ongoing</span>
+                </div>
+                <div class="sub">Focus: Generative AI · Agentic AI · Prompt Engineering · Context Engineering</div>
+                <ul>
+                    <li>Designed a context-aware AI assistant concept built on Generative AI and Agentic AI design principles.</li>
+                    <li>Applies structured prompt engineering and context engineering to support coherent responses, goal-oriented task handling and consistent user interactions.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <span>Career Radar — AI Opportunity Discovery Platform</span>
+                    <span class="date">AI Platform Concept · 2026</span>
+                </div>
+                <div class="sub">Focus: AI Product · Web Design · Research · Product Thinking</div>
+                <ul>
+                    <li>Conceptualised an AI-powered platform helping students and early-career builders discover, organise and act on relevant career opportunities from one structured interface.</li>
+                    <li>Focused on reducing discovery clutter and improving clarity around internships, programmes and skill-aligned roles.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2 ==================== -->
+        <div class="page-break">
+            <div class="page2-head">
+                <strong>Krishna Yadav</strong>
+                <span>Curriculum Vitae · Page 2</span>
+            </div>
+
+            <section>
+                <h2>Honours &amp; Key Achievements</h2>
+                <div class="ach-grid">
+                    <div class="ach-card">
+                        <div class="rank"><span>#45</span> / 2,500+</div>
+                        <p><strong>Techkriti’27, IIT Kanpur</strong> — Ranked #45 nationally and recognised as a Bronze Campus Ambassador (as of 26 Dec 2026).</p>
+                    </div>
+                    <div class="ach-card">
+                        <div class="rank"><span>#79</span> / 1,000+ · <span>#2</span> GGn</div>
+                        <p><strong>TRYST’27, IIT Delhi</strong> — Top 80 national rank and #2 in Gurugram district among campus ambassadors (as of 26 Dec 2026).</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Certifications &amp; Workshops</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:46%">Certification / Programme</th>
+                            <th style="width:34%">Issuing Organisation</th>
+                            <th style="width:20%">Category</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Generative AI Mastermind</strong></td>
+                            <td>Outskill</td>
+                            <td>AI Certification</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2-Day Technical Bootcamp</strong></td>
+                            <td>Intellipaat</td>
+                            <td>Bootcamp</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Generative AI Workshop</strong></td>
+                            <td>Be10x</td>
+                            <td>AI Workshop</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Campus Ambassador Programme</strong></td>
+                            <td>Techkriti’27, IIT Kanpur</td>
+                            <td>Leadership / Cert.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Campus Ambassador Programme</strong></td>
+                            <td>TRYST’27, IIT Delhi</td>
+                            <td>Leadership / Offer</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top:6px;font-size:8.4px;color:var(--muted);">* Verification proofs (certificates, offer letter and leaderboard dashboards) are archived and viewable on the online portfolio.</p>
+            </section>
+
+            <section>
+                <h2>Technical &amp; Core Competencies</h2>
+                <div class="skill-grid">
+                    <div class="skill-box">
+                        <h3>AI &amp; Generative Systems</h3>
+                        <p>Generative AI · Agentic AI · Prompt Engineering · Context Engineering · AI/ML &amp; Data Science Foundations</p>
+                    </div>
+                    <div class="skill-box">
+                        <h3>Web &amp; Programming</h3>
+                        <p>HTML5 · CSS3 · JavaScript · Python · Responsive Web Interfaces</p>
+                    </div>
+                    <div class="skill-box">
+                        <h3>Tools &amp; Workflow</h3>
+                        <p>Git · GitHub · Structured Research · AI-Assisted Productivity</p>
+                    </div>
+                    <div class="skill-box">
+                        <h3>Communication &amp; Strategy</h3>
+                        <p>Social Media Management · Content Coordination · Campus Outreach · Product Thinking</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Languages</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:28%">Language</th>
+                            <th style="width:72%">Proficiency</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>English</strong></td>
+                            <td>Professional working proficiency (reading, writing &amp; speaking)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hindi</strong></td>
+                            <td>Native / Bilingual proficiency</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Maithili</strong></td>
+                            <td>Native / Fluent proficiency</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bhojpuri</strong></td>
+                            <td>Fluent proficiency</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bengali</strong></td>
+                            <td>Basic understanding</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>Personal Information</h2>
+                <div class="info-grid">
+                    <div class="info-row"><strong>Full Name</strong><span>Krishna Yadav</span></div>
+                    <div class="info-row"><strong>Location</strong><span>India</span></div>
+                    <div class="info-row"><strong>Current Study</strong><span>B.Tech CSE (AI/ML &amp; DS)</span></div>
+                    <div class="info-row"><strong>Availability</strong><span>Open to Internships &amp; Collabs</span></div>
+                    <div class="info-row"><strong>Email</strong><span>krishna933042@gmail.com</span></div>
+                    <div class="info-row"><strong>Phone</strong><span>+91 84200 98691</span></div>
+                    <div class="info-row"><strong>GitHub</strong><span>github.com/shadowbreeze-glitch</span></div>
+                    <div class="info-row"><strong>LinkedIn</strong><span>linkedin.com/in/krishna-yadav-222079360</span></div>
+                </div>
+            </section>
+
+            <div class="declaration">
+                <h2 style="border:none;margin-bottom:4px;padding:0">Declaration</h2>
+                <p>I hereby declare that the information furnished above is true, accurate and complete to the best of my knowledge and belief. Ongoing programme rankings are time-stamped as recorded on 26 December 2026 and may update as programmes progress.</p>
+                <div class="decl-sign">
+                    <span>Date: 26 December 2026</span>
+                    <strong>Krishna Yadav</strong>
+                </div>
+            </div>
+        </div>
+    </article>
+</body>
+
+</html>
