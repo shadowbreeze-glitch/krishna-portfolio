@@ -1370,6 +1370,7 @@ section[id] {
     padding: 1.25rem;
     color: var(--paper-2);
     text-align: center;
+    background-color: var(--ink);
     background-image: radial-gradient(circle at 76% 18%, rgba(227, 38, 31, 0.65), transparent 52%);
 }
 
