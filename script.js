@@ -11,47 +11,82 @@
         setTimeout(() => progress.classList.add('is-done'), 180);
     };
 
-    const tick = (img) => {
+    const markLoaded = (img, isErr = false) => {
         done++;
         const ratio = Math.min(1, 0.1 + (done / total) * 0.9);
         if (progress && done < total) {
             progress.style.transform = `scaleX(${ratio.toFixed(3)})`;
         }
         const wrap = img.closest('.shot, .id-photo, .mini-pol, .cutout-red');
-        wrap?.classList.remove('is-loading');
-        img.classList.add('is-ready');
+        if (isErr || img.naturalWidth === 0) {
+            wrap?.classList.remove('is-loading');
+            wrap?.classList.add('is-error');
+        } else {
+            wrap?.classList.remove('is-loading', 'is-error');
+            img.classList.add('is-ready');
+        }
         if (done >= total) finishProgress();
     };
 
     imgs.forEach((img) => {
         // Skip modal image until opened
         if (img.id === 'modal-img') {
-            tick(img);
+            done++;
             return;
         }
         const wrap = img.closest('.shot, .id-photo, .mini-pol, .cutout-red');
         if (img.complete && img.naturalWidth > 0) {
             img.classList.add('img-fade', 'is-ready');
-            tick(img);
+            markLoaded(img);
+        } else if (img.hasAttribute('data-no-skeleton')) {
+            // Keep hero/featured eager covers immediately ready if cached, or show shimmer ONLY while genuinely pending
+            img.classList.add('img-fade');
+            wrap?.classList.add('is-loading');
+            img.addEventListener('load', () => markLoaded(img), { once: true });
+            img.addEventListener('error', () => markLoaded(img, true), { once: true });
         } else {
             img.classList.add('img-fade');
             wrap?.classList.add('is-loading');
-            img.addEventListener('load', () => tick(img), { once: true });
-            img.addEventListener('error', () => tick(img), { once: true });
+            img.addEventListener('load', () => markLoaded(img), { once: true });
+            img.addEventListener('error', () => markLoaded(img, true), { once: true });
         }
     });
 
-    // Safety net so progress bar never gets stuck on throttled/offline mobile connections
-    window.addEventListener('load', finishProgress, { once: true });
-    setTimeout(finishProgress, 4500);
+    // Only clear LOADING... for images that actually finished decoding — NEVER leave a blank empty box!
+    const syncLoadedState = () => {
+        imgs.forEach((img) => {
+            if (img.id === 'modal-img') return;
+            const wrap = img.closest('.shot, .id-photo, .mini-pol, .cutout-red');
+            if (img.complete && img.naturalWidth > 0) {
+                wrap?.classList.remove('is-loading', 'is-error');
+                img.classList.add('is-ready');
+            }
+        });
+        finishProgress();
+    };
+    window.addEventListener('load', () => {
+        syncLoadedState();
+        // Politely pre-warm visible lazy below-the-fold cards after initial paint so they're ready when scrolled to
+        setTimeout(() => {
+            imgs.forEach((img) => {
+                if (img.loading === 'lazy' && !img.closest('[hidden]')) {
+                    img.loading = 'eager';
+                }
+            });
+        }, 250);
+    }, { once: true });
+    setTimeout(syncLoadedState, 3000);
 })();
 
-// 1. Scroll-driven parallax variable (--sy) for hero curved PORTFOLIO text
+// 1. Scroll-driven parallax variable (--sy) scoped ONLY to .hero-word (avoids full-page style recalc)
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const heroWord = document.querySelector('.hero-word');
     let raf = 0;
     const updateScroll = () => {
         raf = 0;
-        document.documentElement.style.setProperty('--sy', String(window.scrollY));
+        if (heroWord && window.scrollY <= 1200) {
+            heroWord.style.setProperty('--sy', String(window.scrollY));
+        }
     };
     updateScroll();
     window.addEventListener('scroll', () => {
@@ -60,7 +95,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 // 2. Procedurally generate ripped/torn-paper edges matching the editorial band style
-function buildTornPolygon({ seed = 1, top = true, bottom = true, depth = 14, teeth = 160 }) {
+function buildTornPolygon({ seed = 1, top = true, bottom = true, depth = 14, teeth = 110 }) {
     let state = seed;
     const rand = () => {
         state = (state * 9301 + 49297) % 233280;
@@ -120,15 +155,15 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
         const target = entry.target;
         target.classList.add('in');
         observer.unobserve(target);
-        setTimeout(() => target.classList.add('done'), 1600);
+        setTimeout(() => target.classList.add('done'), 700);
     });
-}, { threshold: 0.12 });
+}, { threshold: 0.08 });
 
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-// 5. Active navigation highlight on scroll
+// 5. Active navigation highlight on scroll (navbar links + minimal 6-dot side rail)
 const sections = [...document.querySelectorAll('section[id]')];
-const navItems = [...document.querySelectorAll('.nav-links a')];
+const navItems = [...document.querySelectorAll('.nav-links a, .sec-rail a')];
 const activeObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -177,6 +212,14 @@ document.querySelectorAll('[data-collapsible]').forEach((container) => {
     moreBtn?.addEventListener('click', () => {
         expanded = !expanded;
         render();
+        // When collapsing, smoothly return to the section header if it scrolled out of view
+        if (!expanded && section) {
+            const top = section.getBoundingClientRect().top;
+            if (top < 0) {
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                section.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+            }
+        }
     });
 
     render();
@@ -367,16 +410,22 @@ if (finePointer && !reducedMotion) {
     let ty = window.innerHeight / 2;
     let gx = tx, gy = ty;
     let rx = tx, ry = ty;
+    let cursorRaf = 0;
     let started = false;
 
     const animateCursor = () => {
-        gx += (tx - gx) * 0.14;
-        gy += (ty - gy) * 0.14;
-        rx += (tx - rx) * 0.28;
-        ry += (ty - ry) * 0.28;
-        if (glow) glow.style.transform = `translate(${gx}px, ${gy}px) translate(-50%, -50%)`;
-        if (ring) ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-        requestAnimationFrame(animateCursor);
+        gx += (tx - gx) * 0.16;
+        gy += (ty - gy) * 0.16;
+        rx += (tx - rx) * 0.30;
+        ry += (ty - ry) * 0.30;
+        if (glow) glow.style.transform = `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        if (ring) ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        const settled = Math.abs(tx - gx) < 0.25 && Math.abs(ty - gy) < 0.25 && Math.abs(tx - rx) < 0.25 && Math.abs(ty - ry) < 0.25;
+        if (settled) {
+            cursorRaf = 0;
+        } else {
+            cursorRaf = requestAnimationFrame(animateCursor);
+        }
     };
 
     window.addEventListener('pointermove', (e) => {
@@ -386,8 +435,8 @@ if (finePointer && !reducedMotion) {
             started = true;
             gx = rx = tx;
             gy = ry = ty;
-            requestAnimationFrame(animateCursor);
         }
+        if (!cursorRaf) cursorRaf = requestAnimationFrame(animateCursor);
         glow?.classList.add('is-active');
         ring?.classList.add('is-active');
 
@@ -400,18 +449,30 @@ if (finePointer && !reducedMotion) {
         ring?.classList.remove('is-active');
     });
 
-    // Local spotlight tracking inside polaroids, ID card, service rows, notebook form & contact band
+    // Local spotlight tracking inside polaroids, ID card, service rows, notebook form & contact band (rAF-throttled)
     document.querySelectorAll('.polaroid, .id-card, .exp-card, .index > li, .note, .band.contact').forEach((el) => {
+        let spotRaf = 0;
+        let lastX = 0, lastY = 0;
         el.addEventListener('pointermove', (e) => {
-            const rect = el.getBoundingClientRect();
-            const mx = ((e.clientX - rect.left) / rect.width) * 100;
-            const my = ((e.clientY - rect.top) / rect.height) * 100;
-            el.style.setProperty('--mx', `${mx.toFixed(1)}%`);
-            el.style.setProperty('--my', `${my.toFixed(1)}%`);
-            if (el.matches('.band.contact')) el.style.setProperty('--cg-on', '1');
+            lastX = e.clientX;
+            lastY = e.clientY;
+            if (spotRaf) return;
+            spotRaf = requestAnimationFrame(() => {
+                spotRaf = 0;
+                const rect = el.getBoundingClientRect();
+                const mx = ((lastX - rect.left) / rect.width) * 100;
+                const my = ((lastY - rect.top) / rect.height) * 100;
+                el.style.setProperty('--mx', `${mx.toFixed(1)}%`);
+                el.style.setProperty('--my', `${my.toFixed(1)}%`);
+                if (el.matches('.band.contact')) el.style.setProperty('--cg-on', '1');
+            });
         }, { passive: true });
 
         el.addEventListener('pointerleave', () => {
+            if (spotRaf) {
+                cancelAnimationFrame(spotRaf);
+                spotRaf = 0;
+            }
             if (el.matches('.band.contact')) el.style.setProperty('--cg-on', '0');
         });
     });
@@ -427,3 +488,94 @@ if (finePointer && !reducedMotion) {
         ripple.addEventListener('animationend', () => ripple.remove());
     }, { passive: true });
 }
+
+// 10. Toast helper + One-click copy email
+const toastEl = document.querySelector('#toast');
+let toastTimer = 0;
+function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
+}
+
+function copyEmail() {
+    const email = 'krishna933042@gmail.com';
+    const btn = document.querySelector('#copy-email-btn');
+    const flashBtn = () => {
+        if (!btn) return;
+        const old = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = old; }, 1600);
+    };
+    if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(email).then(() => { flashBtn(); showToast('Email copied: ' + email); }).catch(() => showToast(email));
+    } else {
+        showToast(email);
+    }
+}
+
+document.querySelector('#copy-email-btn')?.addEventListener('click', copyEmail);
+
+// Keep footer copyright range current automatically (2026–currentYear)
+const copyYearEl = document.querySelector('#copy-year');
+if (copyYearEl) {
+    const yr = new Date().getFullYear();
+    copyYearEl.textContent = yr > 2026 ? `2026–${yr}` : '2026';
+}
+
+// 11. Blueprint Dark Mode Toggle (persisted in localStorage)
+const themeToggle = document.querySelector('#theme-toggle');
+function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    themeToggle?.setAttribute('aria-pressed', String(isDark));
+    try { localStorage.setItem('krishna-theme', isDark ? 'dark' : 'light'); } catch {}
+}
+
+try {
+    const savedTheme = localStorage.getItem('krishna-theme');
+    if (savedTheme) applyTheme(savedTheme);
+} catch {}
+
+function toggleTheme() {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    showToast(next === 'dark' ? 'Blueprint Dark Mode On' : 'Paper Light Mode On');
+}
+themeToggle?.addEventListener('click', toggleTheme);
+
+// 12. Reading / scroll progress hairline along navbar + subtle mobile micro-haptics
+(() => {
+    const bar = document.querySelector('#scroll-bar');
+    if (bar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let ticking = false;
+        const updateBar = () => {
+            ticking = false;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        };
+        updateBar();
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateBar);
+            }
+        }, { passive: true });
+        window.addEventListener('resize', updateBar, { passive: true });
+    }
+
+    // Subtle 8ms tactile click tick on supported mobile browsers (Android Chrome)
+    const tap = () => {
+        if (typeof navigator.vibrate === 'function') {
+            try { navigator.vibrate(8); } catch {}
+        }
+    };
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('button, .btn, .nav-cta, .id-cv, .hello-more, .polaroid, .exp-card')) {
+            tap();
+        }
+    }, { passive: true });
+})();

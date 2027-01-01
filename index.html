@@ -7,9 +7,27 @@
     <title>Krishna Yadav — Computer Science &amp; AI</title>
     <meta name="description" content="Portfolio of Krishna Yadav — Computer Science student specialising in AI/ML, Data Science, Generative AI, Agentic AI and web development.">
     <meta name="theme-color" content="#eceae4">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="canonical" href="https://krishna-portfolio-seven-sandy.vercel.app/">
+
+    <!-- Rich link previews (WhatsApp, LinkedIn, X, Discord) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Er. Krishna.">
+    <meta property="og:url" content="https://krishna-portfolio-seven-sandy.vercel.app/">
+    <meta property="og:title" content="Krishna Yadav — Portfolio (AI/ML &amp; Web)">
+    <meta property="og:description" content="Projects, IIT Delhi &amp; IIT Kanpur ambassador milestones, SIH 2026 &amp; AI certifications, plus live CV and ATS resume previews.">
+    <meta property="og:image" content="https://krishna-portfolio-seven-sandy.vercel.app/image/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Krishna Yadav personal portfolio showcase">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Krishna Yadav — Portfolio (AI/ML &amp; Web)">
+    <meta name="twitter:description" content="Projects, IIT campus ambassador milestones, SIH 2026 &amp; AI certs, plus live CV and ATS resume previews.">
+    <meta name="twitter:image" content="https://krishna-portfolio-seven-sandy.vercel.app/image/og-image.jpg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="image/krishna-cutout.png" fetchpriority="high">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -35,15 +53,43 @@
             </div>
 
             <div class="nav-actions">
+                <button class="nav-icon-btn" id="theme-toggle" type="button" aria-label="Toggle Blueprint dark mode" aria-pressed="false" title="Toggle dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
                 <a href="#contact" class="nav-cta">Hire me →</a>
                 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
                     <span></span><span></span><span></span>
                 </button>
             </div>
+            <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
         </nav>
+
+        <!-- Subtle right-edge 6-dot section rail (wide desktop only) -->
+        <aside class="sec-rail" aria-label="Section quick navigation">
+            <a href="#about" title="About" aria-label="Jump to About"></a>
+            <a href="#projects" title="Projects" aria-label="Jump to Projects"></a>
+            <a href="#experience" title="Experience" aria-label="Jump to Experience"></a>
+            <a href="#achievements" title="Achievements" aria-label="Jump to Achievements"></a>
+            <a href="#credentials" title="Certificates" aria-label="Jump to Certificates"></a>
+            <a href="#contact" title="Contact" aria-label="Jump to Contact"></a>
+        </aside>
 
         <!-- Hero Section -->
         <header id="top" class="hero">
+            <img class="floral floral-hero-tr" src="image/floral-tr.png" alt="" aria-hidden="true" decoding="async" loading="eager">
+            <img class="floral floral-hero-bl" src="image/floral-bl.png" alt="" aria-hidden="true" decoding="async" loading="eager">
+            <!-- Blueprint + / - drafting marks & subtle handwritten note -->
+            <span class="deco bp-crop bp-tl" aria-hidden="true"></span>
+            <span class="deco bp-crop bp-br" aria-hidden="true"></span>
+            <span class="deco bp-mark bp-plus red" style="top:29%;left:22px" aria-hidden="true"></span>
+            <span class="deco bp-mark bp-minus" style="top:54%;left:22px" aria-hidden="true"></span>
+            <span class="deco bp-mark bp-plus" style="top:63%;right:24px" aria-hidden="true"></span>
+            <span class="deco bp-mark bp-minus red" style="top:42%;right:24px" aria-hidden="true"></span>
+            <div class="deco pn-note red" style="top:138px;right:84px;transform:rotate(5deg)" aria-hidden="true">
+                open for<br>work!
+                <svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M36 4 C26 12, 16 16, 6 16"/><path d="M12 11 L5 16 L12 20"/></svg>
+            </div>
             <div class="hero-top">
                 <div>
                     <p class="hero-kicker">Computer Science · AI &amp; Web</p>
@@ -81,8 +127,29 @@
             </div>
         </header>
 
-        <!-- About / Hello Section -->
+        <!-- About / Hello section -->
         <section id="about" class="hello">
+            <span class="deco margin-ruler left" aria-hidden="true"></span>
+            <span class="deco dev-note" style="top:34%;left:18px" aria-hidden="true"># coffee → code</span>
+            <span class="deco bp-mark bp-plus red" style="top:46px;left:22px" aria-hidden="true"></span>
+            <span class="deco bp-mark bp-minus" style="top:52%;left:22px" aria-hidden="true"></span>
+            <span class="deco bp-mark bp-plus" style="bottom:56px;right:24px" aria-hidden="true"></span>
+            <svg class="deco tiny-leaf" style="top:96px;right:26px;transform:rotate(18deg)" viewBox="0 0 48 64" aria-hidden="true">
+                <path d="M24 62 C24 44 26 26 32 6" fill="none" stroke="var(--leaf)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M25 46 C12 42 6 34 6 24 C17 24 24 32 25 46 Z" fill="var(--leaf-fill)" stroke="var(--leaf)" stroke-width="1.2"/>
+                <path d="M27 32 C38 28 44 20 44 10 C34 11 27 20 27 32 Z" fill="var(--leaf-fill)" stroke="var(--leaf)" stroke-width="1.2"/>
+            </svg>
+            <!-- Cute doodle 1: code spark (< />) -->
+            <svg class="deco doodle" style="bottom:86px;right:24px;width:48px;transform:rotate(6deg)" viewBox="0 0 60 44" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 14 L8 23 L18 32"/>
+                    <path d="M42 14 L52 23 L42 32"/>
+                    <path d="M34 10 L26 36" stroke="var(--red)"/>
+                    <path d="M49 5 L51 9 L55 11 L51 13 L49 17 L47 13 L43 11 L47 9 Z" stroke="var(--red)" stroke-width="1.2"/>
+                </g>
+            </svg>
+            <!-- Funny pencil-sketch guy peeking up at the ID card & field note -->
+            <img class="deco doodle-guy" src="image/doodle-guy.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <div class="hello-left reveal">
                 <div class="select-box">
                     <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
@@ -90,7 +157,7 @@
                     <div class="id-card">
                         <div class="id-top"><span class="dot"></span> Open to work</div>
                         <div class="id-photo">
-                            <img src="image/krishna-formal.jpg" alt="Portrait of Krishna Yadav" decoding="async" loading="eager">
+                            <img src="image/krishna-formal.jpg" alt="Portrait of Krishna Yadav" decoding="sync" loading="eager">
                         </div>
                         <div class="id-name">Krishna Yadav</div>
                         <div class="id-role">CS Student · AI/ML &amp; Web</div>
@@ -100,6 +167,28 @@
                         </div>
                     </div>
                 </div>
+                <!-- Taped pressed-flower sketchbook note -->
+                <figure class="pressed-flower" aria-hidden="true">
+                    <span class="tape"></span>
+                    <svg viewBox="0 0 120 110" class="pf-svg">
+                        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M56 102 C56 76 62 52 72 22" stroke="#456145" stroke-width="1.8"/>
+                            <path d="M58 84 C40 78 28 66 24 52 C40 52 52 64 58 84 Z" fill="rgba(96,130,89,0.28)" stroke="#456145" stroke-width="1.3"/>
+                            <path d="M62 66 C80 62 94 52 98 38 C82 38 68 48 62 66 Z" fill="rgba(96,130,89,0.24)" stroke="#456145" stroke-width="1.3"/>
+                            <path d="M56 54 C42 46 34 34 36 22 C48 26 56 38 56 54 Z" fill="rgba(96,130,89,0.22)" stroke="#456145" stroke-width="1.2"/>
+                            <g transform="translate(72 20)">
+                                <ellipse rx="4.5" ry="9" transform="rotate(0)" fill="#f6f5f1" stroke="#111" stroke-width="1.1"/>
+                                <ellipse rx="4.5" ry="9" transform="rotate(72)" fill="#f6f5f1" stroke="#111" stroke-width="1.1"/>
+                                <ellipse rx="4.5" ry="9" transform="rotate(144)" fill="#f6f5f1" stroke="#111" stroke-width="1.1"/>
+                                <ellipse rx="4.5" ry="9" transform="rotate(216)" fill="#f6f5f1" stroke="#111" stroke-width="1.1"/>
+                                <ellipse rx="4.5" ry="9" transform="rotate(288)" fill="#f6f5f1" stroke="#111" stroke-width="1.1"/>
+                                <circle r="3.6" fill="#e3261f"/>
+                            </g>
+                            <circle cx="34" cy="20" r="3.2" fill="#e3261f" opacity="0.85"/>
+                        </g>
+                    </svg>
+                    <figcaption>field note · 2026</figcaption>
+                </figure>
             </div>
 
             <div class="hello-mid reveal">
@@ -182,6 +271,11 @@
 
                 <h3 class="display sm">EXPERIENCE</h3>
                 <div class="entry">
+                    <span class="when">Jan 2027 — Jun 2027</span>
+                    <strong>GeeksforGeeks (GfG)</strong>
+                    <span>Campus Mantri · Sushant University (6 Months)</span>
+                </div>
+                <div class="entry">
                     <span class="when">May 2026 — Present</span>
                     <strong>Shri Agency</strong>
                     <span>Social Media Manager · Content &amp; Outreach</span>
@@ -223,7 +317,7 @@
 
                     <div class="cutout">
                         <div class="cutout-red reveal" data-torn data-seed="88" data-depth="9" style="--tilt:0deg">
-                            <img src="image/krishna-bw-tie.jpg" alt="Krishna Yadav portrait">
+                            <img src="image/krishna-bw-tie.jpg" alt="Krishna Yadav portrait" loading="lazy" decoding="async">
                         </div>
                         <span class="pin"></span>
                     </div>
@@ -233,6 +327,28 @@
 
         <!-- ==================== 1. PROJECTS SECTION (Top 3 + View More) ==================== -->
         <section id="projects" class="work">
+            <span class="deco margin-ruler left" aria-hidden="true"></span>
+            <span class="deco dev-note" style="top:46%;left:-82px" aria-hidden="true">// bug: fixed (somehow)</span>
+            <span class="deco bp-mark bp-plus red" style="top:42px;right:-36px" aria-hidden="true"></span>
+            <span class="deco bp-mark bp-minus" style="bottom:56px;left:-36px" aria-hidden="true"></span>
+            <svg class="deco tiny-leaf" style="bottom:84px;left:-54px;transform:rotate(-26deg)" viewBox="0 0 48 64" aria-hidden="true">
+                <path d="M24 62 C22 42 20 24 14 6" fill="none" stroke="var(--leaf)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M22 44 C10 38 4 28 4 18 C14 20 21 30 22 44 Z" fill="var(--leaf-fill)" stroke="var(--leaf)" stroke-width="1.2"/>
+                <path d="M20 28 C30 22 36 14 36 4 C26 8 20 16 20 28 Z" fill="var(--leaf-fill)" stroke="var(--leaf)" stroke-width="1.2"/>
+            </svg>
+            <!-- Cute doodle 2: idea lightbulb -->
+            <svg class="deco doodle" style="top:118px;right:-66px;width:40px;transform:rotate(11deg)" viewBox="0 0 48 56" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M24 11 C16 11 10 17 10 24 C10 29 13 33 17 36 L17 41 H31 V36 C35 33 38 29 38 24 C38 17 32 11 24 11 Z"/>
+                    <path d="M18 45 H30 M20 49 H28"/>
+                    <path d="M20 26 C22 23 26 23 28 26" stroke="var(--red)" stroke-width="1.5"/>
+                    <path d="M24 2 V6 M6 13 L9 16 M42 13 L39 16 M3 25 H7 M45 25 H41" stroke="var(--red)" stroke-width="1.4"/>
+                </g>
+            </svg>
+            <div class="deco pn-note red" style="bottom:18px;right:34px;transform:rotate(-3deg)" aria-hidden="true">
+                <svg width="36" height="22" viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="margin:0 auto 2px"><path d="M26 20 C20 12, 13 8, 6 5"/><path d="M11 2 L5 5 L9 11"/></svg>
+                tap any card
+            </div>
             <div class="sec-head reveal">
                 <h2 class="display">PROJECTS</h2>
                 <span class="count">2 projects</span>
@@ -242,6 +358,7 @@
                 <button type="button" class="polaroid big reveal" data-item
                     data-title="JARVIS"
                     data-cat="Personal Project · 2026"
+                    data-image="image/jarvis-cover.jpg"
                     data-desc="A context-aware AI assistant concept built around Generative AI and Agentic AI principles. Applies prompt engineering and context engineering to support structured task handling, memory-friendly prompts and more consistent user interactions."
                     data-tech="Generative AI,Agentic AI,Prompt Engineering,Context Engineering"
                     data-link="https://github.com/shadowbreeze-glitch"
@@ -249,10 +366,7 @@
                     style="--tilt:-1deg;--d:0ms">
                     <span class="tape"></span>
                     <span class="shot">
-                        <span class="shot-art">
-                            <span class="shot-title">JARVIS</span>
-                            <span class="shot-sub">Context-Aware AI Assistant</span>
-                        </span>
+                        <img class="proj-cover" src="image/jarvis-cover.jpg" alt="JARVIS context-aware AI assistant concept visual" decoding="sync" loading="eager" data-no-skeleton>
                         <span class="draft-stamp">Concept</span>
                     </span>
                     <span class="pol-meta">
@@ -267,6 +381,7 @@
                 <button type="button" class="polaroid big reveal" data-item
                     data-title="Career Radar"
                     data-cat="AI Platform Concept · 2026"
+                    data-image="image/career-radar-cover.jpg"
                     data-desc="A focused AI-powered platform concept designed to help students and early-career builders discover, organise and act on relevant opportunities without getting lost across scattered listings."
                     data-tech="AI Product,Web Design,Research,Product Thinking"
                     data-link="https://github.com/shadowbreeze-glitch"
@@ -274,10 +389,7 @@
                     style="--tilt:1deg;--d:90ms">
                     <span class="tape"></span>
                     <span class="shot">
-                        <span class="shot-art alt">
-                            <span class="shot-title">CAREER<br>RADAR</span>
-                            <span class="shot-sub">AI Opportunity Discovery</span>
-                        </span>
+                        <img class="proj-cover" src="image/career-radar-cover.jpg" alt="Career Radar AI opportunity discovery visual" decoding="sync" loading="eager" data-no-skeleton>
                         <span class="draft-stamp">Concept</span>
                     </span>
                     <span class="pol-meta">
@@ -297,12 +409,49 @@
 
         <!-- ==================== 2. EXPERIENCE SECTION (Collapsible + View More) ==================== -->
         <section id="experience" class="work">
+            <span class="deco margin-ruler left" aria-hidden="true"></span>
+            <span class="deco dev-note" style="top:48%;left:-82px" aria-hidden="true">/* learning fast */</span>
+            <span class="deco bp-mark bp-minus red" style="top:44px;left:-36px" aria-hidden="true"></span>
+            <span class="deco bp-mark bp-plus" style="bottom:48px;right:-36px" aria-hidden="true"></span>
+            <div class="deco pn-note" style="bottom:28px;right:24px;transform:rotate(4deg)" aria-hidden="true">
+                IIT Delhi &amp;<br>Kanpur CA
+            </div>
+            <!-- Cute doodle 3: paper plane & dotted trail -->
+            <svg class="deco doodle" style="bottom:68px;left:-74px;width:58px;transform:rotate(-8deg)" viewBox="0 0 72 48" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M36 22 L66 6 L48 34 L42 25 Z"/>
+                    <path d="M66 6 L42 25"/>
+                    <path d="M6 42 C16 44 26 38 33 28" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="3 4"/>
+                </g>
+            </svg>
             <div class="sec-head reveal">
                 <h2 class="display">EXPERIENCE</h2>
-                <span class="count">3 roles</span>
+                <span class="count">5 roles</span>
             </div>
 
             <div class="exp-grid" data-collapsible data-initial="2" data-label="role" data-label-plural="roles">
+                <button type="button" class="exp-card reveal" data-item data-exp
+                    data-title="Campus Mantri — GeeksforGeeks (GfG)"
+                    data-cat="GeeksforGeeks · Jan 2027 — Jun 2027 · 6 Months"
+                    data-image="credentials/GfG_Campus_Mantri_Card.jpg"
+                    data-desc="Selected as GeeksforGeeks Campus Mantri for Sushant University, Gurugram (1 Jan – Jun 2027, 6-month programme; GFG username: krishnaspk3). Representing the GfG developer community on campus."
+                    data-did="Officially selected on 1 Jan 2027 as Campus Mantri for Sushant University, Gurugram (6-month tenure)|Representing GeeksforGeeks developer initiatives, coding culture and peer learning across campus|Connecting students with technical resources, events and opportunities (GFG handle: krishnaspk3)"
+                    data-learned="Building an active tech and problem-solving community inside a university campus|Communicating coding &amp; career resources clearly to diverse student batches|Leading a structured 6-month ambassador programme alongside B.Tech AI/ML coursework"
+                    data-tech="Community Building,Developer Outreach,GeeksforGeeks,Leadership,Peer Learning,Tech Events"
+                    data-link="credentials/GfG_Campus_Mantri_Card.jpg"
+                    data-link-label="Open Campus Mantri card ↗"
+                    style="--d:0ms">
+                    <div class="exp-top">
+                        <span class="num">01</span>
+                        <span class="exp-date">Jan 2027 — Jun 2027</span>
+                    </div>
+                    <h3>Campus Mantri</h3>
+                    <p class="exp-org">GeeksforGeeks (GfG) · Sushant University · 6 Mos</p>
+                    <p>Selected to represent GeeksforGeeks at Sushant University, Gurugram — promoting coding culture, peer learning and developer community initiatives.</p>
+                    <div class="pol-tech"><em>GeeksforGeeks</em><em>6 Months</em><em>@krishnaspk3</em></div>
+                    <span class="card-cue" aria-hidden="true"><span>Details</span><b>↗</b></span>
+                </button>
+
                 <button type="button" class="exp-card reveal" data-item data-exp
                     data-title="Social Media Manager"
                     data-cat="Shri Agency · May 2026 — Present"
@@ -312,9 +461,9 @@
                     data-tech="Social Media Management,Content Planning,Digital Communication,Content Coordination,Audience Engagement,Strategy"
                     data-link="https://www.linkedin.com/in/krishna-yadav-222079360/"
                     data-link-label="View on LinkedIn ↗"
-                    style="--d:0ms">
+                    style="--d:80ms">
                     <div class="exp-top">
-                        <span class="num">01</span>
+                        <span class="num">02</span>
                         <span class="exp-date">May 2026 — Present</span>
                     </div>
                     <h3>Social Media Manager</h3>
@@ -336,7 +485,7 @@
                     data-link-label="Open offer letter PDF ↗"
                     style="--d:80ms">
                     <div class="exp-top">
-                        <span class="num">02</span>
+                        <span class="num">03</span>
                         <span class="exp-date">Dec 2026 — Jan 2027</span>
                     </div>
                     <h3>Campus Ambassador</h3>
@@ -358,13 +507,35 @@
                     data-link-label="Open certificate ↗"
                     style="--d:160ms">
                     <div class="exp-top">
-                        <span class="num">03</span>
+                        <span class="num">04</span>
                         <span class="exp-date">Nov 2026 — Jan 2027</span>
                     </div>
                     <h3>Campus Ambassador</h3>
                     <p class="exp-org">Techkriti’27 · IIT Kanpur · Ongoing</p>
                     <p>Coordinating student outreach and community engagement for IIT Kanpur’s annual technical &amp; entrepreneurial festival as a Bronze Ambassador.</p>
                     <div class="pol-tech"><em>IIT Kanpur</em><em>#45 / 2,500+</em><em>Bronze</em></div>
+                    <span class="card-cue" aria-hidden="true"><span>Details</span><b>↗</b></span>
+                </button>
+
+                <button type="button" class="exp-card reveal" data-item data-exp
+                    data-title="Campus Ambassador — CampusCrew"
+                    data-cat="CampusCrew · Dec 2026 — Ongoing"
+                    data-image="credentials/CampusCrew_CA_Certificate.jpg"
+                    data-desc="Officially appointed as a CampusCrew Ambassador at Sushant University (Ambassador ID: 109855), connecting fellow students and representing student-led campus initiatives."
+                    data-did="Selected for the CampusCrew Ambassador programme (ID: 109855) representing Sushant University, Gurugram|Connecting students with community campaigns and peer-led opportunities|Received the official Certificate of Ambassadorship signed by CampusCrew Founder Aaradhya Gupta (Dec 2026)"
+                    data-learned="Building approachable student communities across campus circles|Sharing opportunities clearly and responsibly with peers|Strengthening networking and campus representation fundamentals"
+                    data-tech="Community Building,Campus Outreach,Networking,Student Initiatives,Communication"
+                    data-link="credentials/CampusCrew_CA_Certificate.jpg"
+                    data-link-label="Open certificate ↗"
+                    style="--d:240ms">
+                    <div class="exp-top">
+                        <span class="num">05</span>
+                        <span class="exp-date">Dec 2026 — Present</span>
+                    </div>
+                    <h3>Campus Ambassador</h3>
+                    <p class="exp-org">CampusCrew · ID 109855</p>
+                    <p>Representing the CampusCrew community at Sushant University — connecting peers and supporting student-led initiatives and campaigns.</p>
+                    <div class="pol-tech"><em>Community</em><em>ID 109855</em><em>Certified</em></div>
                     <span class="card-cue" aria-hidden="true"><span>Details</span><b>↗</b></span>
                 </button>
             </div>
@@ -376,9 +547,16 @@
 
         <!-- ==================== 3. ACHIEVEMENTS SECTION (Collapsible + View More) ==================== -->
         <section id="achievements" class="work">
+            <span class="deco bp-mark bp-plus red" style="top:46px;right:-36px" aria-hidden="true"></span>
+            <span class="deco bp-mark bp-minus" style="bottom:42px;left:-36px" aria-hidden="true"></span>
+            <svg class="deco tiny-leaf" style="top:72px;right:-58px;transform:rotate(24deg) scale(0.92)" viewBox="0 0 48 64" aria-hidden="true">
+                <path d="M24 62 C24 44 26 26 32 6" fill="none" stroke="var(--leaf)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M25 46 C12 42 6 34 6 24 C17 24 24 32 25 46 Z" fill="var(--leaf-fill)" stroke="var(--leaf)" stroke-width="1.2"/>
+                <path d="M27 32 C38 28 44 20 44 10 C34 11 27 20 27 32 Z" fill="var(--leaf-fill)" stroke="var(--leaf)" stroke-width="1.2"/>
+            </svg>
             <div class="sec-head reveal">
                 <h2 class="display">ACHIEVEMENTS</h2>
-                <span class="count">3 highlights</span>
+                <span class="count">2 highlights</span>
             </div>
 
             <div class="ach-grid" data-collapsible data-initial="2" data-label="achievement" data-label-plural="achievements">
@@ -425,28 +603,6 @@
                     <span class="pol-desc">TRYST’27 national &amp; Gurugram district rank (as of 26 Dec 2026).</span>
                     <span class="card-cue" aria-hidden="true"><span>Proof</span><b>↗</b></span>
                 </button>
-
-                <button type="button" class="polaroid ach-card reveal" data-item
-                    data-title="SIH 2026 Internal Participation Certificate"
-                    data-cat="Sushant Univ × MoE · 10 Sep 2026"
-                    data-image="credentials/SIH_2026_Certificate.jpg"
-                    data-desc="Competed in the Smart India Hackathon 2026 Internal Campus Round organised by Sushant University &amp; MoE’s Innovation Cell in B.Tech 1st Semester, collaborating on the Ministry of Railways problem statement."
-                    data-tech="SIH 2026,Ministry of Railways,Hackathon"
-                    data-link="credentials/SIH_2026_Certificate.jpg"
-                    data-link-label="Open certificate ↗"
-                    style="--tilt:-1deg;--d:160ms">
-                    <span class="tape"></span>
-                    <span class="shot">
-                        <img src="credentials/SIH_2026_Certificate.jpg" alt="SIH 2026 Internal Participation Certificate" loading="lazy">
-                    </span>
-                    <span class="ach-stat"><b>SIH</b> <span>2026 Round</span></span>
-                    <span class="pol-meta">
-                        <span class="pol-name">Internal Hackathon</span>
-                        <span class="pol-cat">Sep 2026</span>
-                    </span>
-                    <span class="pol-desc">Ministry of Railways problem statement — Sushant University × MoE.</span>
-                    <span class="card-cue" aria-hidden="true"><span>Proof</span><b>↗</b></span>
-                </button>
             </div>
 
             <div class="more" data-more-wrap hidden>
@@ -456,12 +612,45 @@
 
         <!-- ==================== 4. CREDENTIALS & CERTIFICATES SECTION (Top 4 + View More) ==================== -->
         <section id="credentials" class="work">
+            <span class="deco margin-ruler left" aria-hidden="true"></span>
+            <span class="deco dev-note" style="top:42%;left:-82px" aria-hidden="true"># verified · 0 fluff</span>
+            <span class="deco bp-mark bp-plus" style="top:46px;left:-36px" aria-hidden="true"></span>
+            <span class="deco bp-mark bp-minus red" style="bottom:42px;right:-36px" aria-hidden="true"></span>
+            <svg class="deco tiny-leaf" style="bottom:68px;left:-52px;transform:rotate(-18deg) scale(0.86)" viewBox="0 0 48 64" aria-hidden="true">
+                <path d="M24 62 C22 42 20 24 14 6" fill="none" stroke="var(--leaf)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M22 44 C10 38 4 28 4 18 C14 20 21 30 22 44 Z" fill="var(--leaf-fill)" stroke="var(--leaf)" stroke-width="1.2"/>
+                <path d="M20 28 C30 22 36 14 36 4 C26 8 20 16 20 28 Z" fill="var(--leaf-fill)" stroke="var(--leaf)" stroke-width="1.2"/>
+            </svg>
+            <div class="deco pn-note red" style="bottom:52px;right:42px;transform:rotate(-3deg)" aria-hidden="true">
+                <svg width="36" height="22" viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="margin:0 auto 2px"><path d="M26 20 C20 12, 13 8, 6 5"/><path d="M11 2 L5 5 L9 11"/></svg>
+                click to open
+            </div>
             <div class="sec-head reveal">
                 <h2 class="display">CERTIFICATES</h2>
-                <span class="count">6 credentials</span>
+                <span class="count">8 credentials</span>
             </div>
 
             <div class="grid" data-collapsible data-initial="4" data-label="certificate" data-label-plural="certificates">
+                <button type="button" class="polaroid reveal" data-item
+                    data-title="GfG Campus Mantri — GeeksforGeeks"
+                    data-cat="GeeksforGeeks · Jan – Jun 2027 · 6 Months"
+                    data-image="credentials/GfG_Campus_Mantri_Card.jpg"
+                    data-desc="Officially selected on 1 January 2027 as GeeksforGeeks Campus Mantri at Sushant University, Gurugram for a 6-month tenure (January – June 2027; GFG username: krishnaspk3). Representing the GfG developer community on campus."
+                    data-tech="GeeksforGeeks,Campus Mantri,6 Months,krishnaspk3"
+                    data-link="credentials/GfG_Campus_Mantri_Card.jpg"
+                    data-link-label="Open Campus Mantri card ↗"
+                    style="--tilt:-1.1deg;--d:0ms">
+                    <span class="tape"></span>
+                    <span class="shot">
+                        <img src="credentials/GfG_Campus_Mantri_Card.jpg" alt="GeeksforGeeks Campus Mantri ID Card" loading="lazy">
+                    </span>
+                    <span class="pol-meta">
+                        <span class="pol-name">GfG Campus Mantri</span>
+                        <span class="pol-cat">2027 · 6M</span>
+                    </span>
+                    <span class="pol-tech"><em>GfG</em><em>krishnaspk3</em></span>
+                    <span class="card-cue" aria-hidden="true"><span>Open</span><b>↗</b></span>
+                </button>
                 <button type="button" class="polaroid reveal" data-item
                     data-title="SIH 2026 Internal Participation Certificate"
                     data-cat="Sushant Univ × MoE · 10 Sep 2026"
@@ -587,6 +776,27 @@
                     <span class="pol-tech"><em>AI Bootcamp</em><em>Prompts</em></span>
                     <span class="card-cue" aria-hidden="true"><span>Open</span><b>↗</b></span>
                 </button>
+
+                <button type="button" class="polaroid reveal" data-item
+                    data-title="Certificate of Ambassadorship — CampusCrew"
+                    data-cat="CampusCrew · Dec 2026 · ID: 109855"
+                    data-image="credentials/CampusCrew_CA_Certificate.jpg"
+                    data-desc="Officially appointed as a CampusCrew Ambassador at Sushant University, Gurugram (Ambassador ID: 109855, issued December 2026; signed by Founder Aaradhya Gupta). Representing the student community, connecting peers and contributing to student-led initiatives."
+                    data-tech="Community,Leadership,Outreach,ID 109855"
+                    data-link="credentials/CampusCrew_CA_Certificate.jpg"
+                    data-link-label="Open full certificate ↗"
+                    style="--tilt:1.0deg;--d:140ms">
+                    <span class="tape"></span>
+                    <span class="shot">
+                        <img src="credentials/CampusCrew_CA_Certificate.jpg" alt="CampusCrew Certificate of Ambassadorship" loading="lazy">
+                    </span>
+                    <span class="pol-meta">
+                        <span class="pol-name">CampusCrew CA</span>
+                        <span class="pol-cat">Dec 2026</span>
+                    </span>
+                    <span class="pol-tech"><em>Community</em><em>ID 109855</em></span>
+                    <span class="card-cue" aria-hidden="true"><span>Open</span><b>↗</b></span>
+                </button>
             </div>
 
             <div class="more" data-more-wrap hidden>
@@ -596,6 +806,28 @@
 
         <!-- What I Do Section -->
         <section id="services" class="services">
+            <span class="deco margin-ruler left" aria-hidden="true"></span>
+            <span class="deco dev-note" style="top:54%;left:-82px" aria-hidden="true">/* ship &gt; talk */</span>
+            <span class="deco bp-mark bp-minus" style="top:44px;right:-36px" aria-hidden="true"></span>
+            <span class="deco bp-mark bp-plus red" style="bottom:56px;left:-36px" aria-hidden="true"></span>
+            <!-- Cute left doodle: minimal thumbs-up + red spark -->
+            <svg class="deco doodle" style="top:31%;left:-68px;width:44px;transform:rotate(-8deg)" viewBox="0 0 56 56" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 26 H20 V46 H12 Z"/>
+                    <path d="M20 28 L27 14 C29 10 34 11 33 17 L31 25 H42 C46 25 48 29 46 33 L42 43 C41 45 39 46 36 46 H20"/>
+                    <path d="M40 12 L42 15 L45 17 L42 19 L40 22 L38 19 L35 17 L38 15 Z" stroke="var(--red)" stroke-width="1.25"/>
+                </g>
+            </svg>
+            <!-- Cute right doodle: minimal V / peace sign + red spark -->
+            <svg class="deco doodle" style="top:56%;right:-66px;width:42px;transform:rotate(9deg)" viewBox="0 0 56 62" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 30 L17 11 C16 7 22 6 23 10 L27 28"/>
+                    <path d="M28 28 L33 10 C34 6 40 7 39 11 L33 30"/>
+                    <path d="M18 32 C16 32 14 35 15 39 L17 46 C19 52 24 55 30 55 C37 55 42 50 42 42 V33 C42 30 37 29 36 33 V39"/>
+                    <path d="M21 37 H30 C32 37 33 41 30 42 H21" stroke-width="1.4"/>
+                    <path d="M46 13 L48 16 L51 18 L48 20 L46 23 L44 20 L41 18 L44 16 Z" stroke="var(--red)" stroke-width="1.25"/>
+                </g>
+            </svg>
             <div class="sec-head reveal">
                 <h2 class="display">WHAT I DO</h2>
             </div>
@@ -654,6 +886,12 @@
                     </ul>
                 </li>
             </ol>
+
+            <p class="closing-line reveal" aria-label="Closing note">
+                <i class="cl-dot" aria-hidden="true"></i>
+                <span>still learning, still building — let’s make something cool ↓</span>
+                <i class="cl-dot" aria-hidden="true"></i>
+            </p>
         </section>
 
         <!-- Contact Band & Footer -->
@@ -666,43 +904,60 @@
                                 <h2 class="display huge">LET’S<br>TALK<span class="red">.</span></h2>
                                 <figure class="mini-pol">
                                     <span class="tape"></span>
-                                    <img src="image/iron-suit.jpg" alt="Crimson and gold armored robotics suit">
+                                    <img src="image/iron-suit.jpg" alt="Crimson and gold armored robotics suit" loading="lazy" decoding="async">
                                     <figcaption>suit up!</figcaption>
                                 </figure>
                             </div>
-                            <p>Working on something interesting, hiring interns, or just want to talk about AI and web? Drop a note here.</p>
-                            <a class="mail" href="mailto:krishna933042@gmail.com">krishna933042@gmail.com</a>
+                            <p>Working on something interesting, hiring for a role, or just want to talk about AI and web? Drop a note here.</p>
+                            <p class="contact-status"><span class="dot"></span> Open for work</p>
+                            <div class="mail-row">
+                                <a class="mail" href="mailto:krishna933042@gmail.com">krishna933042@gmail.com</a>
+                                <button type="button" class="copy-chip" id="copy-email-btn" aria-label="Copy email address">Copy</button>
+                            </div>
                             <div class="socials">
-                                <a href="https://github.com/shadowbreeze-glitch" target="_blank" rel="noopener noreferrer" style="--tilt:-3deg">GitHub</a>
-                                <a href="https://www.linkedin.com/in/krishna-yadav-222079360/" target="_blank" rel="noopener noreferrer" style="--tilt:2deg">LinkedIn</a>
-                                <a href="https://www.instagram.com/me.krishna.hun/" target="_blank" rel="noopener noreferrer" style="--tilt:-2.2deg">Instagram</a>
-                                <a href="mailto:krishna933042@gmail.com" style="--tilt:-1deg">Email</a>
-                                <button type="button" data-doc="cv" style="--tilt:2.5deg">Curriculum Vitae</button>
-                                <button type="button" data-doc="resume" style="--tilt:-2deg">Resume</button>
+                                <div class="socials-row">
+                                    <a href="https://github.com/shadowbreeze-glitch" target="_blank" rel="noopener noreferrer" style="--tilt:-2.5deg">GitHub</a>
+                                    <a href="https://www.linkedin.com/in/krishna-yadav-222079360/" target="_blank" rel="noopener noreferrer" style="--tilt:1.8deg">LinkedIn</a>
+                                    <a href="https://www.instagram.com/me.krishna.hun/" target="_blank" rel="noopener noreferrer" style="--tilt:-1.8deg">Instagram</a>
+                                    <a href="mailto:krishna933042@gmail.com" style="--tilt:1.2deg">Email</a>
+                                </div>
+                                <div class="socials-row">
+                                    <button type="button" data-doc="cv" style="--tilt:-1.4deg">Curriculum Vitae</button>
+                                    <button type="button" data-doc="resume" style="--tilt:1.8deg">Resume</button>
+                                </div>
                             </div>
                         </div>
 
-                        <form class="note reveal" id="contact-form" novalidate>
-                            <span class="tape"></span>
-                            <label>
-                                Your name
-                                <input name="name" type="text" autocomplete="name" placeholder="Your name">
-                            </label>
-                            <label>
-                                Email
-                                <input name="email" type="email" autocomplete="email" placeholder="you@example.com">
-                            </label>
-                            <label>
-                                Message
-                                <textarea name="message" rows="4" placeholder="Tell me what you're building..."></textarea>
-                            </label>
-                            <p class="form-err" id="form-err" role="alert" hidden></p>
-                            <button class="btn red" type="submit">Send message →</button>
-                        </form>
+                        <div class="note-wrap">
+                            <div class="note-cue" aria-hidden="true">
+                                drop a note
+                                <svg width="38" height="24" viewBox="0 0 38 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2 C18 6, 26 12, 28 21"/><path d="M23 16 L28 22 L33 15"/></svg>
+                            </div>
+                            <form class="note reveal" id="contact-form" novalidate>
+                                <span class="tape"></span>
+                                <label>
+                                    Your name
+                                    <input name="name" type="text" autocomplete="name" placeholder="Your name">
+                                </label>
+                                <label>
+                                    Email
+                                    <input name="email" type="email" autocomplete="email" placeholder="you@example.com">
+                                </label>
+                                <label>
+                                    Message
+                                    <textarea name="message" rows="4" placeholder="Tell me what you're building..."></textarea>
+                                </label>
+                                <p class="form-err" id="form-err" role="alert" hidden></p>
+                                <div class="note-actions">
+                                    <button class="btn red" type="submit">Send message →</button>
+                                    <span class="note-hint" aria-hidden="true">takes 30 sec</span>
+                                </div>
+                            </form>
+                        </div>
                     </section>
 
                     <footer class="foot">
-                        <span>© 2026 Krishna Yadav</span>
+                        <span>© <span id="copy-year">2026–2027</span> Krishna Yadav</span>
                         <span>India · B.Tech CSE (AI/ML)</span>
                         <a href="#top" class="foot-top">Back to top ↑</a>
                     </footer>
@@ -752,6 +1007,9 @@
             <iframe class="doc-frame" id="doc-frame" src="" title="Document preview"></iframe>
         </div>
     </div>
+
+    <!-- Subtle copy / status toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <script src="script.js"></script>
 </body>
